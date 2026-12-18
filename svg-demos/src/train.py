@@ -18,7 +18,7 @@ NEW TRAINING: incorporates motion, so we stay within the safe region:
 3. move drones one step: p_next = p + u*dt.
 4. Run network on now and next => get h_now and h_next
 5. Finite difference: dot_h = (h_next − h_now)/dt.
-6. Penalize the network when dot_h + alpha*h_now falls below a small margin, for drones labeled safe.
+6. Penalize the network when dot_h + alpha*h_now < 0, for drones labeled safe (plus: safe => h >= gamma, unsafe => h <= -gamma).
 """
 def train(iters, N, box, R, r, margin, v_max, dt, alpha):
     net = BarrierNetwork()
@@ -54,7 +54,9 @@ def train(iters, N, box, R, r, margin, v_max, dt, alpha):
 
         loss = 0
         if safe.any():
-            violation = torch.relu(gamma - (dot_h + alpha*h_now)) #want dot_h + alpha*h >= gamma
+            loss = loss + torch.relu(gamma - h_now[safe]).mean()  # want h >= gamma (safe => positive)
+            # CBF rule. No margin here: when the lab filter is braking a drone, the rule is met exactly (= 0), so demanding >= gamma would be impossible and would wreck h.
+            violation = torch.relu(-(dot_h + alpha*h_now)) #want dot_h + alpha*h >= 0
             loss = loss + violation[safe].mean()
         if unsafe.any():
             loss = loss + torch.relu(h_now[unsafe] + gamma).mean() # want h <= -gamma

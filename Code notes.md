@@ -13,4 +13,7 @@
 	- 0 (ignored): in between
 ## Network for h
 **networks.py:**
-1. message MLP: reads each neighbors arrow, converts to 32 
+1. message MLP: reads each neighbors arrow, converts to 32 numbers
+2. masked sum: adds messages from neighbors only
+3. output MLP: turns sum into one ${}h{}$ per drone
+4. 

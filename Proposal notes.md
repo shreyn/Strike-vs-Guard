@@ -16,7 +16,7 @@ $$
 $$
 2. Double Integrator (T1): acceleration -> velocity -> position
 $$
-\dot{p=v}, \quad \dot{v}= u, \quad ||v||\leq v_{max}, \quad ||u|| \leq a_{max}
+\dot{p}=v, \quad \dot{v}= u, \quad ||v||\leq v_{max}, \quad ||u|| \leq a_{max}
 $$
 
 ### Control-Affine Dynamics
@@ -145,4 +145,184 @@ $$
 - Each command gets a **score**: ${}\dot{h} + \alpha(h){}$ (rearranged)
 	- score of zero or more is good
 - Take the max score of all possible commands, in all states
-- 
+
+*There are two voices*:
+1. **Nominal Controller**: *what you would do if nothing was in the way*: ${}u^{nom}{}$.
+2. **Barrier Rule**: says what is safe.
+Safety filter sits in between them: *Send the safe command that is **closest** to the one you wanted*
+- "Closest": smallest squared distance: 
+$$
+u^* = \arg \min_{u \in U} ||u - u^{nom}||^2, \quad \text{subject to } \quad \dot{h}(x,u) + \alpha(h(x)) \geq 0
+$$
+	- Quadratic program (QP): objective is quadratic in ${}u{}$, constraints are liniear in ${}u{}$.
+In 2D:
+- set of passing commands is a half-plane
+- The filter projects the desired command onto the half-plane
+With 2 walls:
+- now just have 2 constraints, command must pass both
+- Each new danger is one more linear inequality
+- If no command passes all rules: QP is infeasible
+- If closest safe command is zero: deadlock
+
+### Many Drones
+The wall was fixed, so ${}h{}$ only depended on one drone.
+Now the "wall" is another drone that moves, has its own commands.
+
+Let drones ${}i{}$ and ${}j{}$ have positions ${}p_{i}, p_{j}{}$. Distance is ${}||p_{i} - p_{j}||{}$, collision distance is ${}d_{c}.{}$
+$$
+h_{ij} = ||p_{i} - p_{j}|| - d_{c}
+$$
+- positive when apart, zero at contact, negative if collided
+
+**Closing rate:** ${}\dot{h_{ij}}{}$: *how fast is the "room left" changing?*
+- T0: ${}\dot{p_{i} = u_{i}}{}$. 
+- Let ${}e = \frac{p_{i}-p_{j}}{||p_{i}-p_{j}}{}$ be the unit vector in the direction from ${}j{}$ to ${}i{}$.
+$$
+\dot{h_{ij}}= e^T(u_{i}-u_{j})
+$$
+	- *measures how much of the relative velocity ${}u_i - u_j{}$ lies along the line joining the drones.*
+		- Motion along that line changes the gap
+
+Plugging into barrier rule ${}\dot{h}\geq -\alpha(h){}$, where ${}\alpha(h) = h{}$:
+$$
+e^Tu_{i} - e^Tu_{j} \geq -\alpha(h_{ij})
+$$
+- **Key Idea**: *Even if drone i picks its own ${}u_{i}{}$ perfectly, it can still break the rule (drone j may choose a ${}u_{j}$ that closes the gap*
+	- ***When the other drone is an enemy, its ${}u_{j}{}$ is unknown!***
+
+Solution: split it evenly.
+- Drone ${}i{}$ promises its own approach speed is at most ${}\frac{1}{2} \alpha(h_{ij}){}$: 
+$$
+e^T u_{i} \geq -\frac{1}{2}\alpha(h_{ij})
+$$
+- Drone ${}j{}$ does the same. 
+$$
+-e^T u_{j}\geq -\frac{1}{2} \alpha(h_{ij})
+$$
+- *Only works for teamates! Both sides have to keep their promise.*
+But this is only feasible for two drones.
+
+**Idea 1**: learn ${}h{}$ with a neural network.
+- reads every drone's state, outputs one safety number: ${}h(x_{1}, x_{2}, \dots, x_{N}){}$
+- Problems:
+	1. Fixed input size: network for 8 drones can't accept 100 drones
+	2. Order dependence: order of input matters, even though swarm didn't change at all
+
+**Idea 2**: only look at what's nearby.
+- Given each drone its own ${}h_{i}{}$, built only from what that drone can see within a radius ${}R{}$.
+	- Difference from pairwise CBF: one ${}h_{ij}{}$ belonged to pair. Now, it belongs to a drone and everything near it.
+
+#### GCBF
+***SUMMARY***:
+- *h is a danger meter (<0 is unsafe).*
+	- *For two drones, ${}h_{ij} = ||p_{i}-p_{j}||-d_{c}{}$*
+- *In GCBF, the h is learned!*
+	- *Each drone i gets its own ${}h_{i}{}$, produced by the committee network from drone i's local graph.*
+- *The rule: ${}\dot{h} + \alpha(h) \geq 0{}$*
+	- *The closer to the edge, the more slowly you may approach it.*
+	- *So h only tells us what commands are allowed*
+	- *Each command u gets a score ${}\dot{h} + \alpha(h){}$, and its allowed if score ${}\geq 0{}$*
+- *Now we have a set of allowed commands*
+	- *the QP finds the allowed command closets to the desired command*
+- *But with many drones, one drone's safe command depends on all drones' wishes.*
+	- *Centralized!*
+- => **Imitation learning:** *Train a student that imitates the QP*
+	- *Teacher (Centralized QP): All wishes -> One big QP -> All commands*
+	- *Student (one per drone): Own local graph -> student network -> own command*
+	- 
+
+Graph: collection of nodes and edges. 
+For drone ${}i{}$:
+- Nodes: drones, plus obstacles
+	- Node feature: type tag ("drone" / "obstacle point")
+- Edges: arrow ${}j\to i{}$ exists if ${}j{}$ is within distance ${}R{}$ of ${}i{}$.
+	- Edge feature ${}z_{ij}{}$: relative position ${}p_{j} - p_{i}{}$, and, in T1, relative velocity ${}v_{j}-v_{i}{}$
+
+Now we have a graph around drone ${}i{}$. We still need to create a single number ${}h_{i}{}$ from it.
+$$q_{ij} = \psi_1(z_{ij}), \qquad q_i = \sum_j \underbrace{\operatorname{softmax}\big(\psi_2(q_{ij})\big)}_{w_{ij}}\;\psi_3(q_{ij}), \qquad h_i = \psi_4(q_i)$$
+- each ${}\psi{}$ is a neural net
+- **Basically a committee meeting**:
+	1. Each neighbor speaks seperately. 
+		- ${}\psi_{1}{}$ reads one edge, produces summary ${}q_{ij}{}$ of that neighbor. Each neighbor is handled alone, so number of neighbors doesn't matter.
+	2. Each neighbor gets a rating of importance.
+		- ${}\psi_{2}{}$ turns the summary into a score ${}s_{ij}{}$. 
+		- A close drone heading straight at me should score higher.
+	3. Scores become weights.
+		- softmax makes weights positive, sum to 1:  ${}w_{ij} = \frac{e^{s_{ij}}}{\sum_{k}e^{s_{ik}}}{}$
+	4. Each neighbor gives an opinion.
+		- ${}\psi_{3}{}$ turns the summary into that neighbor's "safety opinion"
+	5. Votes are blended by weighted sum: ${}q_{i} = \sum_{j}w_{ij} \psi_{3}(q_{ij}){}$
+	6. Final reading: ${}\psi_{4}{}$ turns the blend ${}q_{i}{}$ into a single number ${}h_{i}{}$.
+
+Solves all scaling problems (any number of neighbors, order of neighbors, any swarm size)
+
+**${}\dot{h_{i}}{}$ now depends on drone ${}i{}$ and its neighbors:**
+$$
+\dot{h(\bar{x}_{\mathcal{N}_{i}})} = \sum_{j \in \mathcal{N}_{i}} \frac{\partial h}{\partial x_{j}} (f(x_{j}) + g(x_{j}) u_{j}), \qquad u_{j} = \pi_{j}(\bar{x}_{\mathcal{N}_{j}})
+$$
+- ${}\mathcal{N}_{i}{}$: neighborhood of ${}i{}$ (including ${}i{}$)
+	- ${}\bar{x}_{\mathcal{N}_{i}}{}$: stacked list of their states.
+- $\frac{\partial h}{\partial x_j}$ is how much $h$ changes if drone $j$'s state changes slightly.
+- $f(x_j) + g(x_j)u_j = \dot x_j$ is how fast drone $j$'s state is changing
+- The sum adds the contribution of every drone
+
+**Problem:** ${}h_{i}{}$ is not smooth! So ${}\dot{h_{i}}{}$ is not defined at some points.
+Ex:
+- Drone ${}i{}$ has one neighbor ${}A{}$, with score ${}s_{A} = 2{}$, so ${}A{}$'s weight is ${}w_{A} = 1{}$.
+- Now drone ${}B{}$ crosses radius ${}R{}$, joins the committee
+	- Bad case: ${}B{}$ joins with score 0. ${}w_{A}$ becomes 0.88, ${}w_{b}{}$ becomes 0.12. 
+		- Instantly, 12% of the vote moved to B, so ${}\dot{h_{i}}{}$ is a spike => safety rule is meaningless
+	- Good case: B joins with score -10. ${}w_{B}{}$ is tiny, so ${}h_{i}{}$ barely moves.
+*So we need a neighbor to enter and leave the committee silently.*
+
+**Two topology conditions**:
+1. Zero slope for far nodes.
+	- gradient of ${}h{}$ wr.t. any node at distance ${}\geq R{}$ is zero.
+		- changing a far away drone doesn't change ${}h_{i}{}$ at all.
+2. Zero value for far nodes.
+	- far drones contribute nothing to ${}h_{i}{}$ itself.
+=> **at distance ${}R{}$, a neighbor's influence is zero in both value and slope.**
+- *It doesn't immediately jump, it remains the same as within R => no jump and no kink*
+
+**GCBF Definition**: A continuously differentiable ${}h{}$ is a GCBF if there exists an ${}\alpha{}$ and policies ${}\pi_{i}{}$ s.t., for any size, 
+$$
+\dot{h}(\bar{x}_{\mathcal{N}_{i}}) + \alpha(h(\bar{x}_{\mathcal{N}_{i}})) \geq 0
+$$
+with ${}\dot{h}{}$ computed above, and two topology conditions must hold.
+
+**Problem: Student's rule involves other students!**
+Ex: suppose two drones. Drone ${}i{}$ at ${}(0,0){}$, drone ${}j{}$ at ${}(5,0){}$ 
+$$
+\Rightarrow u_{i,x} - u_{j,x} \leq 4
+$$
+- Now the commands: ${}u_{i} = \pi_{\phi}(\text{graph of i}){}$, ${}u_{j} = \pi_{\phi}(\text{graph of j}){}$.
+	- If student ${}i{}$ outputs 5, student ${}j{}$ outputs 1, then ${}5-1 = 4 \leq 4{}$. Good!
+	- If student ${}i{}$ still outputs 5, but student ${}j{}$ outputs 0, then ${}5-0 = 5 > 4{}$. Bad!
+- *Student i's answer is the same in both cases, but failed in the second case due to j's decision.*
+- *Also, both students share the same network, same ${}\phi{}$*
+
+##### Solution: Centralized Training, Decentralized Execution (CTDE)
+**Centralized Training:**
+- Train in a simulator (can see every drone)
+	1. Put whole swarm in a situation
+	2. Run the shared student on every drone's graph => we know ${}u_{i}, u_{j}{}$.
+	3. Check each drone's rule using those actual commands.
+	4. If a rule fails, nudge shared weights ${}\phi{}$ to reduce error.
+		- **KEY: weights are shared, so one nudge changes both students' behaviors at once**
+
+**Decentralized Execution:**
+After training, copy the same trained ${}\phi{}$ onto every drone.
+Each drone:
+1. Build its own local graph from what is within radius ${}R{}$
+2. Run ${}\pi_{\phi}{}$ to get its command.
+3. Send the command. (nothing sent to any other drne)
+***This works since during training, the rule was made to hold for everyone. So each drone can safely assume its neighbors will do their part, without being told!***
+- pretty cool!
+
+Assumption: All drones run the same ${}\phi{}$ (Cooperative)
+- Adversarial part needs something different
+
+##### Training Loss details
+Skipped for now
+*Basically: trains h to be positive on safe situations, negative on unsafe ones, while the student imitates the QP*
+

@@ -7,12 +7,10 @@
 ## Data
 **data.py:**
 - sample_positions: makes random points within 2d box
-- make_labels: labels each drone by its nearest neighbor:
+- make_labels: labels each drone by its nearest neighbor: 
 	- -1 (unsafe): closer than 2r
 	- +1 (safe): farther than 2r + margin
 	- 0 (ignored): in between
-
-
-
-
 ## Network for h
+**networks.py:**
+1. message MLP: reads each neighbors arrow, converts to 32 

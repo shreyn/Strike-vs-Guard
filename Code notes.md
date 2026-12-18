@@ -16,8 +16,9 @@
 1. message MLP: reads each neighbors arrow, converts to 32 numbers
 2. masked sum: adds messages from neighbors only
 3. output MLP: turns sum into one ${}h{}$ per drone
+
 Key finding: **Keep goal out of h!**
 - When network say goal arrow, it cheated!
 	- Drones always move toward goal, so "h grows as I near goal" makes ${}\dot{h} > 0{}$ for free, doesn't even look at neighbors
 - Safety should only depend on neighbors
-- 
+## Tra

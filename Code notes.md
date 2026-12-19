@@ -158,4 +158,8 @@ Each step:
 2. For a batch of 16 scenes, ask teacher (using the fixed h) what the answer is
 3. Ask policy the same question
 4. Loss = squared difference of those two answers
-5. Nudge policy's weig
+5. Nudge policy's weights to shrink that gap
+6. Repeat 3000 times
+
+Original plan: joint training (h and policy together). ***But didn't work well:***
+- Student 

@@ -66,3 +66,10 @@ Labels:
 ### Training
 **One training loop that trains both networks at once**
 **At each round, policy picks commands, h scores the result, then a single combined loss pulls both networks the right way.**
+
+One round of the loop:
+1. Random scene (drones, goals)
+2. Policy picks commands:
+	- nominal = go_to_goal
+	- u = policy(graph, nominal)
+3. Move one step, ask h twice

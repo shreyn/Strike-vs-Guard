@@ -6,7 +6,7 @@ from lab_imports import cbf_filter
 import torch
 
 """
-Trains a network to approximate h. (recall formula is h = ||p_j - p_i||^2 - (2r)^2)
+Trains a network to approximate h (recall formula is h = ||p_j - p_i||^2 - (2r)^2)
 Samples random points within a box, constructs the graph g, labels each drone.
 Then uses the net to guess h, compute loss, compute gradients, update weights, repeat
 """

@@ -21,4 +21,4 @@ Key finding: **Keep goal out of h!**
 - When network say goal arrow, it cheated!
 	- Drones always move toward goal, so "h grows as I near goal" makes ${}\dot{h} > 0{}$ for free, doesn't even look at neighbors
 - Safety should only depend on neighbors
-## Tra
+## Training 

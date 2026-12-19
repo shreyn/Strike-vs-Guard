@@ -8,6 +8,7 @@ Note: JOINT TRAINING (freeze_h=False, h and policy together) is still in here bu
 - h drifted and results varied wildly by seed.
 """
 import random
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -119,4 +120,6 @@ if __name__ == "__main__":
     print("teacher (h only), antipod:", evaluate(teacher_controller, antipodal_scenes(60, 4, 1.5, np.random.default_rng(123)), cfg["r"]))
     print("learned policy, random   :", evaluate(ctrl, random_scenes(60, 4, 3.0, rng, cfg["r"]), cfg["r"]))
     print("learned policy, antipodal:", evaluate(ctrl, antipodal_scenes(60, 4, 1.5, rng), cfg["r"]))
-    torch.save({"h": h_net.state_dict(), "policy": policy.state_dict()}, f"../outputs/gcbf_seed{seed}_a{alpha}.pt")
+    ckpt = Path(__file__).resolve().parents[1] / "outputs" / "checkpoints"
+    ckpt.mkdir(parents=True, exist_ok=True)
+    torch.save({"h": h_net.state_dict(), "policy": policy.state_dict()}, ckpt / f"policy_seed{seed}_a{alpha}.pt")

@@ -54,7 +54,7 @@ Hand check: head-on pair, h = 0.64, alpha = 1 gives u0x = -0.68; the code gives 
 | `policy_utils.py` | `command` (speed cap), `policy_controller` (wraps the policy as `controller(p, goals)`) |
 | `evaluate.py` | `evaluate`, `random_scenes`, `antipodal_scenes`, `baselines` |
 | `rollout.py` | `min_distance` is used (evaluation and plots) |
-| `viz_runs.py`, `viz_gifs.py` | pictures and GIFs of runs, written to `outputs/` |
+| `../demos/viz_common.py` | shared helpers for demos 3 and 4: load or train the model, `fly`, the controllers |
 
 **Files and code that exist but are NOT used** (kept for reference, marked in the code as not used):
 `BarrierNetwork` and `PolicyNetwork` in `networks.py` (the first versions, section 4); `rollout`,
@@ -88,8 +88,11 @@ N = 4, r = 0.3, alpha = 1.0, 5 seeds, 60 episodes each, 12 s episodes.
 - The teacher on its own gives about the same numbers, so the student copies it well.
 - Caveats: small test (4 drones, 2D, simple dynamics); h is learned so there is no guarantee (PDF 3.6);
   the numbers were measured before the final cleanup (no code behaviour changed in it).
-- Pictures: `python viz_runs.py` and `python viz_gifs.py` write `03_*.png`/`gif` to `outputs/`
-  (trajectories of all four controllers, the learned h vs the true circle, the policy flying, a failure case).
+- Pictures: `demos/03_results.py` (trajectories of all four controllers, the learned h vs the true circle, the policy
+  flying) and `demos/04_explainer_gifs.py` (four captioned GIFs, including a failure case). They write to `outputs/`;
+  the ones shown in the README are copied to `docs/`.
+- In the arrows GIF the policy slows to about 0.1-0.2 of full speed when drones meet in the middle (nominal speed is 1.0),
+  then returns to about 0.85-0.9 once they have passed.
 
 ---
 
@@ -191,8 +194,8 @@ collision-free; alpha 2.0: 72-95%). alpha = 1.0 is the reliable setting.
 - **Obsidian Git auto-commits the vault.** If `git push` says "fetch first", run `git pull --rebase --autostash`.
 - **Demo outputs.** Scripts write to `outputs/` (git-ignored scratch). Figures worth showing are copied to `docs/` (committed).
 - **zsh does not split an unquoted `$var`** into separate arguments (bash does). Use `bash -c` or an array in loops.
-- Old checkpoints in `outputs/` (`gcbf_seed*`) come from earlier experiments. The plotting scripts use
-  `gcbf_seed0_a1.0.pt` (and train it if missing).
+- **Checkpoints** are in `outputs/checkpoints/` (`policy_seed<seed>_a<alpha>.pt`, written by `train_policy.py`). The demos
+  use `policy_seed0_a1.0.pt` and train it if missing. `checkpoints/old/` holds files from earlier experiments (`gcbf_seed*`).
 
 ### Graph and data (`graph.py`, `data.py`)
 - **Direction of an edge.** `adjacent[i][j]` is True when drone *j* is within R of drone *i* (j sends information to i).

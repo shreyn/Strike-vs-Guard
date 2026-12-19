@@ -143,6 +143,8 @@ Output: command for each drone: go-to-goal + correction
 1. Attention: same as above, focuses on nearest neighbor
 2. ***It also sees each neighbor's go-to-goal command***
 	- Now the neighbor's message is 4 numbers: arrow to them, plus where the neighbor is trying to go
-	- Why?
-		- Suppose a neighbor is 1 meter away
+	- *Why?* Suppose a neighbor is 1 meter away
+		- If flying towards me, I have to brake hard
+		- If flying away, I don't need to react
+		- The teacher knows this structure (it uses neighbor's velocities)
 		- 

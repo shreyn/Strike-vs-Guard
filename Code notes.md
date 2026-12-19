@@ -56,4 +56,8 @@ $$
 	- If there are no neighbors, the correct behavior = desired
 
 ### Rollout
-Run drone a few steps forward, with the controller it used. 
+Run drone a few steps forward, with the controller it uses. Check if it is safe.
+Labels:
+- Unsafe: -1: Already overlapping at the start
+- Safe: +1: Never colliding during the rollout
+- 

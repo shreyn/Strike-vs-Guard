@@ -72,4 +72,4 @@ One round of the loop:
 2. Policy picks commands:
 	- nominal = go_to_goal
 	- u = policy(graph, nominal)
-3. Move one step, ask h twice
+3. Move one step, NOW USING u FROM POLIC (h_next)

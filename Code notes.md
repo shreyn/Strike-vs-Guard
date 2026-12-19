@@ -162,4 +162,3 @@ Each step:
 6. Repeat 3000 times
 
 Original plan: joint training (h and policy together). ***But didn't work well:***
-- Student 

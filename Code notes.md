@@ -132,3 +132,9 @@ For each neighbor, the network learns a **score**: how much should I care abou t
 6. output_mlp: turns result into one number: h
 
 ## Policy network
+*The teacher works, but it needs h, gradient, etc*
+We want a small network (student) that is trained to copy the teacher.
+
+Input: graph, each drone's go-to-goal command
+Output: command for each drone: go-to-goal + correction
+- when

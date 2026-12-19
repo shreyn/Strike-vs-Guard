@@ -86,4 +86,11 @@ One round of the loop:
 Rationale:
 - No filter formula! policy's commands drive motion
 - Labels from rollout with policy
-- 
+
+
+
+**NEW:**
+## Teacher
+*We have h (danger meter for each drone). But h alone doesn't move a drone*
+We need a command for each drone, that satisfies:
+1. ${}\dot{h} + \alpha(h) \geq 0{}$

@@ -147,4 +147,9 @@ Output: command for each drone: go-to-goal + correction
 		- If flying towards me, I have to brake hard
 		- If flying away, I don't need to react
 		- The teacher knows this structure (it uses neighbor's velocities)
-		- 
+
+## Training
+### Training h alone (train.py)
+- uses filter to supply commands, while h learns safe or unsafe + rule
+
+###

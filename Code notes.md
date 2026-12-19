@@ -104,4 +104,10 @@ We know:
 Pytorch can tell us how much h changes when an arrow is nudged (gradient)
 - Chain rule: multiply gradient by how fast each arrow is changing, add over all neighbors => get ${}\dot{h}{}$
 
-I assume 
+I assume the neighbor's commands are fixed. The only unkown is my command
+Rule then becomes "my command must lie on one side of aline"
+
+Final answer:
+- If go-to-goal already satisfies rule, the teacher keeps it
+- If not, teacher slides the command the shortest possible distance onto the line (projection)
+- 

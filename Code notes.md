@@ -36,5 +36,5 @@ One training step:
 ### Loss
 1. **safe drones**: relu(gamm-h):  ${}h \geq \gamma{}$
 2. **unsafe drones**: relu(h + gamma): ${}h \leq -\gamma{}$
-3. **safe drones + barrier rule**: relu(-(dot_h + alpha*h))
+3. **safe drones + barrier rule**: relu($-(\dot{h} + \alpha*h))$
 4. 

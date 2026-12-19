@@ -62,3 +62,6 @@ Labels:
 - Safe: +1: Never colliding during the rollout
 - Ignored: 0: Not colliding at start, but colliding later
 *Labels improve as policy improves => pulls h and policy up together*
+
+### Training
+**One training loop that trains both networks at once**

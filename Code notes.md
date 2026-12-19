@@ -76,3 +76,8 @@ One round of the loop:
 	- Compute ${}\dot{h}{}$ with finite difference
 4. Get labels from rollout
 	- Again, use policy as controller, use make_labels_rollout
+5. One combined loss:
+	- h part: same 3 rules (safe, unsafe, barrier rule)
+	- policy part: violation relu(-(${}\dot{h} + \alpha(h){}$))
+		- But now its gradient flows back through ${}h_{next}{}$ into u
+		- Plus small penalty 

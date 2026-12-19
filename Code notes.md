@@ -72,4 +72,7 @@ One round of the loop:
 2. Policy picks commands:
 	- nominal = go_to_goal
 	- u = policy(graph, nominal)
-3. Move one step, NOW USING u FROM POLIC (h_next)
+3. Move one step, NOW USING u FROM POLICY, get h_next
+	- Compute ${}\dot{h}{}$ with finite difference
+4. Get labels from rollout
+	- Again, use policy as controller, use make_labels_rollout

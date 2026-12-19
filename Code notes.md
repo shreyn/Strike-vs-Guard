@@ -54,4 +54,6 @@ $$
 - $\pi^{NN}_{\phi}(z_{i}):$ network that reads local graph ${}z_{i}{}$, outputs **correction**
 - Sum is the command the drone executes
 	- If there are no neighbors, the correct behavior = desired
-- 
+
+### Rollout
+Run drone a few steps forward, with the controller it used. 

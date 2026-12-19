@@ -47,5 +47,6 @@ One training step:
 
 ### Student policy ${}\pi_{\phi}{}$
 $$
-\pi_{\phi}(z_{i}) = \pi^{nom} (x_i)
+\pi_{\phi}(z_{i}) = \pi^{nom} (x_i) + \pi^{NN}_{\phi}(z_{i})
 $$
+- ${}\pi^{nom}(x_{i}){}$: desired velocity (from)

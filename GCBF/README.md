@@ -1,7 +1,7 @@
-# svg-demos
+# GCBF
 
-Small, runnable demos for the **Strike vs Guard** project: drone swarms that fly to their goals without
-colliding, using a learned control barrier function (a GCBF-style safety layer) built from scratch.
+A from-scratch, small-scale implementation of a **GCBF+-style safety layer** (graph neural network barrier + policy)
+for the **Strike vs Guard** project: drone swarms that fly to their goals without colliding.
 Everything runs on a laptop CPU (2D single-integrator drones, no GPU, no simulator).
 
 ![four controllers, same scene](docs/04_four_controllers.gif)

@@ -7,7 +7,7 @@ controller (straight to goal at top speed):
   C) filter ON, perfectly symmetric -> deadlock (see Sec 5.4 of the writeup)
 
 Safe means  gap = ||p_i - p_j|| >= 2r  (h = gap^2 - (2r)^2 >= 0).
-Run from the svg-demos folder:  .venv/bin/python demos/01_head_on.py
+Run from the GCBF folder:  .venv/bin/python demos/01_head_on.py
 """
 import sys
 from pathlib import Path

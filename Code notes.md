@@ -44,4 +44,4 @@ One training step:
 **Idea: we train a student network ${}\pi_{\phi}{}$ that does what the QP does, but reads only the local graph.**
 1. **Teacher:** (training): all positions -> QP -> safe command
 2. **Student**: (flight): my local graph -> ${}\pi_{\phi}{}$ -> safe command
-3. 
+

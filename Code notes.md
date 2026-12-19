@@ -60,4 +60,4 @@ Run drone a few steps forward, with the controller it uses. Check if it is safe.
 Labels:
 - Unsafe: -1: Already overlapping at the start
 - Safe: +1: Never colliding during the rollout
-- 
+- Ignored: 0: Not colliding at start, but colliding later

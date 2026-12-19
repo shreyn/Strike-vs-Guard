@@ -42,7 +42,7 @@ One training step:
 *${}h_{\theta}{}$ tells us how safe a situation is. It doesn't move any drones*
 - the filter moves the drones, but that is a massive QP
 **Idea: we train a student network ${}\pi_{\phi}{}$ that does what the QP does, but reads only the local graph.**
-1. **Teacher:** (training): all positions -> QP -> safe command
+1. **Teacher:** (training): all positions -> (learned) h -> safe command
 2. **Student**: (flight): my local graph -> ${}\pi_{\phi}{}$ -> safe command
 
 ### Student policy ${}\pi_{\phi}{}$

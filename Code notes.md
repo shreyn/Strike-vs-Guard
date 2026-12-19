@@ -32,4 +32,5 @@ One training step:
 5. Move one step, rebuild graph, run network again to get ${}h_{next}{}$
 6. Use finite difference to compute ${}\dot{h} \approx \frac{h_{next}-h_{now}}{dt}{}$
 7. Compute loss, let Adam nudge weights
-8. 
+
+### Loss

@@ -130,3 +130,5 @@ For each neighbor, the network learns a **score**: how much should I care abou t
 4. value: 32->32 transformation
 5. weighted sum of those, using weights
 6. output_mlp: turns result into one number: h
+
+## Policy network

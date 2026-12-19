@@ -137,4 +137,8 @@ We want a small network (student) that is trained to copy the teacher.
 
 Input: graph, each drone's go-to-goal command
 Output: command for each drone: go-to-goal + correction
-- when
+- when no one is near, correction = 0 => command = go-to-goal command
+
+**AttentionPolicyNetwork**
+1. Attention: same as above, focuses on nearest neighbor
+2. **It also sees each neighbor's go***

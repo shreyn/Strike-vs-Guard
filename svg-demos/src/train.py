@@ -20,8 +20,9 @@ NEW TRAINING: incorporates motion, so we stay within the safe region:
 5. Finite difference: dot_h = (h_next − h_now)/dt.
 6. Penalize the network when dot_h + alpha*h_now < 0, for drones labeled safe (plus: safe => h >= gamma, unsafe => h <= -gamma).
 """
-def train(iters, N, box, R, r, margin, v_max, dt, alpha):
-    net = BarrierNetwork()
+def train(iters, N, box, R, r, margin, v_max, dt, alpha, net=None):
+    if net is None:
+        net = BarrierNetwork()
     opt = torch.optim.Adam(net.parameters(), lr=1e-3)
     gamma = 0.02
 

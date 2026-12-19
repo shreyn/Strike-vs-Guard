@@ -49,4 +49,8 @@ One training step:
 $$
 \pi_{\phi}(z_{i}) = \pi^{nom} (x_i) + \pi^{NN}_{\phi}(z_{i})
 $$
-- ${}\pi^{nom}(x_{i}){}$: desired velocity (from)
+- ${}\pi^{nom}(x_{i}){}$: desired velocity (from go_to_goal)
+	- Fixed (no weights)
+- $\pi^{NN}_{\phi}(z_{i}):$ network that reads local graph ${}z_{i}{}$, outputs **correction**
+- Sum is the command the drone executes
+	- If there 

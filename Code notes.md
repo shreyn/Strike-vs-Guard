@@ -93,4 +93,7 @@ Rationale:
 ## Teacher
 *We have h (danger meter for each drone). But h alone doesn't move a drone*
 We need a command for each drone, that satisfies:
-1. ${}\dot{h} + \alpha(h) \geq 0{}$
+1. ${}\dot{h} + \alpha(h) \geq 0{}$: drone never slides into unsafe region
+2. ***Be as close as possible to "go to my goal"***: min deviation
+
+*How do we get ${}hi{}$*

@@ -121,3 +121,8 @@ In original barrier network, we treated all neighbors equally (added them up)
 => **Attention:** weighted sum, where network chooses the weights
 
 For each neighbor, the network learns a **score**: how much should I care abou tthis one?
+- Then softmax: turns scores into probabilities
+
+**AttentionBarrierNetwork:**
+1. message_mlp: arrow to each neighbor (2) -> 32 numbers
+2. score: each 

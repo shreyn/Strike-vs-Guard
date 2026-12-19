@@ -152,4 +152,10 @@ Output: command for each drone: go-to-goal + correction
 ### Training h alone (train.py)
 - uses filter to supply commands, while h learns safe or unsafe + rule
 
-###
+### Training policy to copy student (train_gcbf.py)
+Each step:
+1. Make a random scene
+2. For a batch of 16 scenes, ask teacher (using the fixed h) what the answer is
+3. Ask policy the same question
+4. Loss = squared difference of those two answers
+5. Nudge policy's weig

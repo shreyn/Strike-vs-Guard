@@ -89,6 +89,9 @@ Rationale:
 
 
 
+
+
+
 **NEW:**
 ## Teacher
 *We have h (danger meter for each drone). But h alone doesn't move a drone*
@@ -111,4 +114,6 @@ Final answer:
 - If go-to-goal already satisfies rule, the teacher keeps it
 - If not, teacher slides the command the shortest possible distance onto the line (projection)
 - Finally, it caps the speed at the maximum
-- 
+
+## Attention Barrier Network
+In original barrier network, we j

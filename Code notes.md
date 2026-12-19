@@ -30,4 +30,6 @@ One training step:
 3. Run network -> ${}h_{now}{}$
 4. Get safe commands: desired from go_to_goal, passed through cbf_filter
 5. Move one step, rebuild graph, run network again to get ${}h_{next}{}$
-6. Use finite difference to compute ${}\dot{h} \approx h_{next}-h_{now} / dt{}$
+6. Use finite difference to compute ${}\dot{h} \approx \frac{h_{next}-h_{now}}{dt}{}$
+7. Compute loss, let Adam nudge weights
+8. 

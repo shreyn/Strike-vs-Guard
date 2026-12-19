@@ -4,7 +4,7 @@ Two drones fly toward each other's start point. Three runs, same nominal
 controller (straight to goal at top speed):
   A) filter OFF            -> they fly through each other (collision)
   B) filter ON, small offset -> they slide around each other, no collision
-  C) filter ON, perfectly symmetric -> deadlock (see Sec 5.4 of the writeup)
+  C) filter ON, perfectly symmetric -> deadlock (a known weakness of CBF filters)
 
 Safe means  gap = ||p_i - p_j|| >= 2r  (h = gap^2 - (2r)^2 >= 0).
 Run from the GCBF folder:  .venv/bin/python demos/01_head_on.py

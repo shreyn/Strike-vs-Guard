@@ -62,7 +62,7 @@ Hand check: head-on pair, h = 0.64, alpha = 1 gives u0x = -0.68; the code gives 
 `train_policy.py` (all for joint training, section 4). `demos/02_learned_barrier.py` still uses the old
 `BarrierNetwork`.
 
-**Two networks, both use attention** (a weighted sum where the network learns the weights, PDF eq. 6)
+**Two networks, both use attention** (a weighted sum where the network learns the weights, as in GCBF+)
 - **h** (`AttentionBarrierNetwork`): sees only the arrows to neighbours, never the goal (see 6).
 - **Policy** (`AttentionPolicyNetwork`): sees the arrow to each neighbour **and that neighbour's go-to-goal
   command**, plus its own go-to-goal command. Output = go-to-goal + a correction. The last layer starts at
@@ -86,7 +86,7 @@ N = 4, r = 0.3, alpha = 1.0, 5 seeds, 60 episodes each, 12 s episodes.
 
 - **Safety matches the lab filter.** Goal-reaching on random scenes does not (section 5).
 - The teacher on its own gives about the same numbers, so the student copies it well.
-- Caveats: small test (4 drones, 2D, simple dynamics); h is learned so there is no guarantee (PDF 3.6);
+- Caveats: small test (4 drones, 2D, simple dynamics); h is learned so there is no safety guarantee;
   the numbers were measured before the final cleanup (no code behaviour changed in it).
 - Pictures: `demos/03_results.py` (trajectories of all four controllers, the learned h vs the true circle, the policy
   flying) and `demos/04_explainer_gifs.py` (four captioned GIFs, including a failure case). They write to `outputs/`;
@@ -108,9 +108,8 @@ N = 4, r = 0.3, alpha = 1.0, 5 seeds, 60 episodes each, 12 s episodes.
 2. **h must be able to pick out the NEAREST neighbour.** The true barrier is about the closest drone. A plain sum
    (`BarrierNetwork`) dilutes it with far-away neighbours. Attention (softmax weights) fixes it: sign accuracy
    82-89% -> 99-100%, and a teacher built on h 42% -> 97-100% collision-free.
-3. **Freeze h while the policy learns.** Phase A trains h with the lab filter; phase B freezes it. This matches the
-   PDF's Stage 1 ("pre-train, then freeze or lightly fine-tune").
-4. **Teacher-copying, not penalties.** The policy copies the closest-safe command (PDF eq. 8, GCBF+) instead of
+3. **Freeze h while the policy learns.** Phase A trains h with the lab filter; phase B freezes it. Pre-training h and then freezing (or only lightly fine-tuning) it is a common way to keep it stable.
+4. **Teacher-copying, not penalties.** The policy copies the closest-safe command (as in GCBF+) instead of
    trading off several loss terms (section 4).
 5. **Train on the hard cases** (dense and meet-in-the-middle scenes).
 6. **Judge by flying whole episodes**, not by loss or sign accuracy (section 6).
@@ -138,7 +137,7 @@ varying lam, w_rule and which drones the rule applies to: none was both collisio
 - Large lam: the policy barely deviates (about 99% goals, about 13% collision-free).
 
 Why: a penalty is a soft trade-off, not "the closest command that satisfies the rule", so no weight lands on the
-right command. This is the original GCBF's problem: the GCBF+ paper (PDF 3.4) says pulling the policy toward the
+right command. This is the original GCBF's problem: the GCBF+ paper says pulling the policy toward the
 nominal controller conflicts with the CBF conditions. Lesson: I predicted a "freeze" failure (u = 0 satisfies the
 rule trivially) but the drones fled instead. Look at what the drones actually do before naming a failure.
 
@@ -171,15 +170,11 @@ collision-free; alpha 2.0: 72-95%). alpha = 1.0 is the reliable setting.
 
 - **Liveness (goal-reaching): 48-61% on random scenes vs 90% for the lab filter.** The teacher has the same gap, so
   it comes from the barrier being cautious (the learned h's zero line sits about 0.08 outside the true collision
-  circle; see `03_barrier_h.png`), not from copying. Drones can stop short of their goals (PDF 5.4 describes this kind
-  of stalling). Some random goals also sit within 2r of each other, so not every goal is reachable at all.
+  circle; see `03_barrier_h.png`), not from copying. Drones can stop short of their goals (stalling and deadlock are a known
+  weakness of CBF methods). Some random goals also sit within 2r of each other, so not every goal is reachable at all.
   Not yet tried: alpha about 1.5, a small safety margin in the teacher, a rotational bias or priorities in the
-  nominal controller (PDF 5.4), light fine-tuning of h after the freeze, larger N.
+  nominal controller, light fine-tuning of h after the freeze, larger N.
 - **Not the full GCBF+ loop.** h is frozen during phase B. That is a legitimate GCBF+ stage, not joint training.
-- **I have not read the GCBF/GCBF+ source code.** The comparisons above come from the PDF and my memory of the papers.
-- **The research question** (the advisor's): the game layer (HJB) does not know how much the safety layer will alter its
-  action (PDF 5.5 "deviation as disturbance", section 12 item 1). For that, GCBF is a black box with known
-  properties. Next experiment: one Striker vs one Guard with the lab filter as the safety layer.
 
 ---
 
@@ -259,4 +254,4 @@ collision-free; alpha 2.0: 72-95%). alpha = 1.0 is the reliable setting.
 - **Seeds disagree.** Two seeds often gave opposite conclusions. Compare variants on several seeds (`random.seed`,
   `np.random.seed`, `torch.manual_seed`) before drawing a conclusion.
 - **The h = 0 boundary is the real test of h.** It closes around the other drone, roughly circular and a little bigger
-  than the true collision circle (2r = 0.6). The learned h carries no guarantee (PDF 3.6).
+  than the true collision circle (2r = 0.6). The learned h carries no guarantee.

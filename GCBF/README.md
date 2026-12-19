@@ -1,7 +1,7 @@
 # GCBF
 
-A from-scratch, small-scale implementation of a **GCBF+-style safety layer** (graph neural network barrier + policy)
-for the **Strike vs Guard** project: drone swarms that fly to their goals without colliding.
+A from-scratch, small-scale implementation of a **GCBF+-style safety layer** (graph neural network barrier + policy):
+drone swarms that fly to their goals without colliding.
 Everything runs on a laptop CPU (2D single-integrator drones, no GPU, no simulator).
 
 ![four controllers, same scene](docs/04_four_controllers.gif)
@@ -113,8 +113,6 @@ of its goal.
 
 ## Background
 
-- **Strike vs Guard:** a multi-drone game with two teams. The game layer decides what to do; the safety layer
-  (this repo) decides what is safe to do.
 - **CBF (control barrier function):** a function `h` with `h >= 0` meaning safe. Keeping `dot_h + alpha * h >= 0`
   keeps drones in the safe set.
 - **GCBF+:** learns `h` and a policy with a graph neural network so it scales to many drones. This repo builds the

@@ -141,4 +141,8 @@ Output: command for each drone: go-to-goal + correction
 
 **AttentionPolicyNetwork**
 1. Attention: same as above, focuses on nearest neighbor
-2. **It also sees each neighbor's go***
+2. ***It also sees each neighbor's go-to-goal command***
+	- Now the neighbor's message is 4 numbers: arrow to them, plus where the neighbor is trying to go
+	- Why?
+		- Suppose a neighbor is 1 meter away
+		- 

@@ -101,4 +101,7 @@ We know:
 1. ${}h{}$ depends only on the arrows from a drone to its neighbors
 2. An arrow changes at the rate (neighbor's velo - my velo)
 	- If neighbor moves towards me, or I move toward them, the arrow shrinks
-- 
+Pytorch can tell us how much h changes when an arrow is nudged (gradient)
+- Chain rule: multiply gradient by how fast each arrow is changing, add over all neighbors => get ${}\dot{h}{}$
+
+I assume 

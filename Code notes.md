@@ -110,4 +110,5 @@ Rule then becomes "my command must lie on one side of aline"
 Final answer:
 - If go-to-goal already satisfies rule, the teacher keeps it
 - If not, teacher slides the command the shortest possible distance onto the line (projection)
+- Finally, it caps the speed at the maximum
 - 

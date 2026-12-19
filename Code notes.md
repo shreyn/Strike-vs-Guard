@@ -116,4 +116,8 @@ Final answer:
 - Finally, it caps the speed at the maximum
 
 ## Attention Barrier Network
-In original barrier network, we j
+In original barrier network, we treated all neighbors equally (added them up)
+*But the true barrier only cares about the closest neighbor!*
+=> **Attention:** weighted sum, where network chooses the weights
+
+For each neighbor, the network learns a **score**: how much should I care abou tthis one?

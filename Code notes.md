@@ -40,3 +40,6 @@ One training step:
 
 ## Policy
 *${}h_{\theta}{}$ tells us how safe a situation is. It doesn't move any drones*
+- the filter moves the drones, but that is a massive QP
+**Idea: we train a student network ${}\pi_{\phi}{}$ that does what the QP does, but reads only the local graph.**
+1. **Teacher:** (training): all p

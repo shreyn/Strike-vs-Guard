@@ -61,3 +61,4 @@ Labels:
 - Unsafe: -1: Already overlapping at the start
 - Safe: +1: Never colliding during the rollout
 - Ignored: 0: Not colliding at start, but colliding later
+*Labels improve as policy improves => pulls h and policy up together*

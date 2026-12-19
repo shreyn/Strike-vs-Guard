@@ -96,4 +96,9 @@ We need a command for each drone, that satisfies:
 1. ${}\dot{h} + \alpha(h) \geq 0{}$: drone never slides into unsafe region
 2. ***Be as close as possible to "go to my goal"***: min deviation
 
-*How do we get ${}hi{}$*
+*How do we get ${}\dot{h}{}$ without a formula for h?*
+We know:
+1. ${}h{}$ depends only on the arrows from a drone to its neighbors
+2. An arrow changes at the rate (neighbor's velo - my velo)
+	- If neighbor moves towards me, or I move toward them, the arrow shrinks
+- 

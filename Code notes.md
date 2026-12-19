@@ -80,7 +80,7 @@ One round of the loop:
 	- h part: same 3 rules (safe, unsafe, barrier rule)
 	- policy part: violation relu(-(${}\dot{h} + \alpha(h){}$))
 		- But now its gradient flows back through ${}h_{next}{}$ into u
-		- Plus small penalty ${}||u - nominal||^2{}$
+		- Plus small penalty ${}||u - nominal||^2{}$: min-deviation (if not, policy could just stand still)
 6. One optimizer step (updates both networks)
 
 Rationale:

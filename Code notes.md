@@ -34,4 +34,6 @@ One training step:
 7. Compute loss, let Adam nudge weights
 
 ### Loss
-1. relu
+1. relu(gamm-h): **safe drones**: ${}h \geq \gamma{}$
+2. **unsafe drones**: relu(h + gamma): ${}h \leq -\gamma{}$
+3. 

@@ -125,4 +125,8 @@ For each neighbor, the network learns a **score**: how much should I care abou t
 
 **AttentionBarrierNetwork:**
 1. message_mlp: arrow to each neighbor (2) -> 32 numbers
-2. score: each 
+2. score: each neighbor's 32 numbers becomes one score
+3. softmax over neighbors, gives weights (non-neighbors get masked out)
+4. value: 32->32 transformation
+5. weighted sum of those, using weights
+6. output_mlp: turns result into one number: h

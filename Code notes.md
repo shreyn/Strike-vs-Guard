@@ -34,3 +34,4 @@ One training step:
 7. Compute loss, let Adam nudge weights
 
 ### Loss
+1. relu

@@ -45,3 +45,7 @@ One training step:
 1. **Teacher:** (training): all positions -> QP -> safe command
 2. **Student**: (flight): my local graph -> ${}\pi_{\phi}{}$ -> safe command
 
+### Student policy ${}\pi_{\phi}{}$
+$$
+\pi_{\phi}(z_{i}) = \pi^{nom} (x_i)
+$$

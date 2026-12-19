@@ -65,3 +65,4 @@ Labels:
 
 ### Training
 **One training loop that trains both networks at once**
+**At each round, policy picks commands, h scores the result, then a single combined loss pulls both networks the right way.**

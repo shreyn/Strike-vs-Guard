@@ -382,4 +382,6 @@ $$
 - "unilaterally": one team changes, the other stays put
 - Each policy is a best response to the other (neither side has a reason to change)
 In zero-sum, the equilibrium policies are **minmax policies**: "I'll pick policy whose worst case is as good as possible"
-- payoff at equil
+- **Game value** ${}v^*{}$: payoff at equilibrium
+
+**Exploitability**: *a score for how far from equilibrium a pair of policies *

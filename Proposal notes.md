@@ -386,5 +386,5 @@ In zero-sum, the equilibrium policies are **minmax policies**: "I'll pick policy
 
 **Exploitability**: *a score for how far from equilibrium a pair of policies is*
 $$
-\text{Expl}(\pi_{S}, \pi_{G}) = \text{max}_{\pi'_{S}} J(\pi'_{S}, \pi'_{G}) - \text{min}_{}
+\text{Expl}(\pi_{S}, \pi_{G}) = \text{max}_{\pi'_{S}} J(\pi'_{S}, \pi'_{G}) - \text{min}_{\pi'_{G}} J(\pi_{S}, \pi'_{G}) \geq 0
 $$

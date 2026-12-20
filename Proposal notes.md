@@ -358,7 +358,7 @@ $$
 $$
 s_{k} = (\{ x_{i} \}_{i \text{ alive}}, \text{alive flags}, A_{k}, k)
 $$
-	 - $\{x_i\}_{i\text{ alive}}$: the **state of every drone still alive** (position, and velocity if the model has it).
+	 - $\{x_i\}_{i\text{ alive}}$: the state of every drone still alive (position, velocity).
 	 - **alive flags:** a record of who is still in the game (who collided or already arrived).
 	 - $A_k$: the **number of arrivals so far**. The Strikers need this to reach $M$.
 	 - $k$: the **time step**. It matters because of the time limit $T_{\max}$

@@ -1,3 +1,5 @@
+Table of Contents:
+[Fundementals]
 ## Fundamentals
 **State** ${}x{}$: vector that describes a drone at this instant. 
 - In 2D:
@@ -113,7 +115,7 @@ Must be fixed first:
 - Physics: ${}d_{c}{}$, speed and acceleration limits
 - Edge cases: do Strikers leave after arrival, how are accidents scored, etc
 
-## GCBF, GCBF+
+## [GCBF, GCBF+]
 ### Drone and a wall
 Hitting a wall is a pure loss.
 Suppose the wall is 10m away
@@ -326,3 +328,5 @@ Assumption: All drones run the same ${}\phi{}$ (Cooperative)
 Skipped for now
 *Basically: trains h to be positive on safe situations, negative on unsafe ones, while the student imitates the QP*
 
+
+## Game-Theoretic Modeling

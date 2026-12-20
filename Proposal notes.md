@@ -411,4 +411,9 @@ How to get randomness?
 **Optimal in the best-response sense**: if it maximizes your payoff against a specific known or observed opponent policy
 - It can significantly outperform the equilibrium policy
 - BUT: can be countered once the opponent changes its play
-*Po*
+*Potentially profitable*
+
+**Recommendation**: combine the two:
+1. Use equilibrium policies as backbone
+2. Fine-tune toward a specific opponent (only when there is strong evidence about how they play)
+3. Always retain the ability to fa

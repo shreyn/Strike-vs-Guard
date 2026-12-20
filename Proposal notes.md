@@ -404,8 +404,11 @@ How to get randomness?
 
 ### Two meanings of "optimal policy"
 **Optimal in the equilibrium sense**: if it has low exploitability
-1. It seeks low exploitability
-2. It makes no assumption about the opponent
-3. It does not lose in the worst case
+- It seeks low exploitability
+- It makes no assumption about the opponent
+- It does not lose in the worst case
+*Safe!*
 **Optimal in the best-response sense**: if it maximizes your payoff against a specific known or observed opponent policy
-- 
+- It can significantly outperform the equilibrium policy
+- BUT: can be countered once the opponent changes its play
+*Po*

@@ -375,9 +375,10 @@ $$
 - time runs out (Guards win)
 - all Strikers have left the game (all arrived, or all destroyed)
 
-### Nash Equilibrium
+### Nash Equilibrium and Exploitability
 **Best response**: suppose guard's policy ${}\pi_{G}{}$ is fixed and known. Now Striker faces an ordinary optimization problem (choose ${}\pi_{S}{}$ that gives the largest ${}J(\pi_{S}, \pi_{G}){}$).
 
 **Nash Equilibrium:** a policy pair ${}(\pi^*_{S}, \pi^*_{G}){}$ where neither team can benefit by unilaterally changing its policy
 - "unilaterally": one team changes, the other stays put
-- Each policy is a best res
+- Each policy is a best response to the other (neither side has a reason to change)
+

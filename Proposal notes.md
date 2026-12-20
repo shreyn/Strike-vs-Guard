@@ -407,4 +407,4 @@ How to get randomness?
 1. It seeks low exploitability
 2. It makes no assumption about the opponent
 3. It does not lose in the worst case
-
+**Optimal in the best-response sense**: 

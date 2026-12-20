@@ -403,4 +403,8 @@ How to get randomness?
 2. population of policies: keep several deterministic policies, pick one at random with set probabilities at start
 
 ### Two meanings of "optimal policy"
-1. **Optimal in the equilibrium sense**
+**Optimal in the equilibrium sense**: if it has low exploitability
+1. It seeks low exploitability
+2. It makes no assumption about the opponent
+3. It does not lose in the worst case
+

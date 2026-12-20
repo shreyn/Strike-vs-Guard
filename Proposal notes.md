@@ -388,3 +388,6 @@ In zero-sum, the equilibrium policies are **minmax policies**: "I'll pick policy
 $$
 \text{Expl}(\pi_{S}, \pi_{G}) = \text{max}_{\pi'_{S}} J(\pi'_{S}, \pi'_{G}) - \text{min}_{\pi'_{G}} J(\pi_{S}, \pi'_{G}) \geq 0
 $$
+1. max: *how well could the best possible Strker policy do against the current Guard policy*
+2. min: *how low could the best possible Guard policy push the payoff against the current Striker policy*
+Measures how much the wo

@@ -375,4 +375,5 @@ $$
 - time runs out (Guards win)
 - all Strikers have left the game (all arrived, or all destroyed)
 
-### Ns
+### Nash Equilibrium
+**Best response**: suppose guard's policy ${}\pi_{G}{}$ is fixed and known. Now 

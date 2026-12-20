@@ -351,3 +351,5 @@ $$
 $$
 J(\pi_{S}, \pi_{G}) \text{ is maximized by the Striker, minimized by Guard}
 $$
+- ${}\pi_{S}{}$: policy for Striker team
+- 

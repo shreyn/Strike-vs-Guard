@@ -1,7 +1,8 @@
 Table of Contents:
 [[#Fundementals]]
 [[#Game Setup]]
-[[#[GCBF, GCBF+]]
+[[#GCBF, GCBF+]]
+[[#Game-Theoretic Modeling]]
 ## Fundementals
 **State** ${}x{}$: vector that describes a drone at this instant. 
 - In 2D:

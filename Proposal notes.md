@@ -394,3 +394,6 @@ $$
 
 ### Mixed strategies
 Aka stochastic policy
+**Pure strategy**: always picks the same action in the same situation
+**Mixed strategy**: picks among actions with probabilities
+- **Randomization**: makes you un

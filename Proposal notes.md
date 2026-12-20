@@ -339,3 +339,5 @@ Skipped for now
 2. Actions: what each player can choose
 3. Interaction: result depends on everyone's choices together
 4. Payoff: number saying how good the result is for each player
+**Simultaneous:** all parties choose actions at the same time
+

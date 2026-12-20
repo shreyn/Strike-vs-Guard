@@ -1,6 +1,7 @@
 Table of Contents:
-[[Fundementals]]
-
+[[#Fundementals]]
+[[#Game Setup]]
+[[#[GCBF, GCBF+]]
 ## Fundementals
 **State** ${}x{}$: vector that describes a drone at this instant. 
 - In 2D:
@@ -116,7 +117,7 @@ Must be fixed first:
 - Physics: ${}d_{c}{}$, speed and acceleration limits
 - Edge cases: do Strikers leave after arrival, how are accidents scored, etc
 
-## [GCBF, GCBF+]
+## GCBF, GCBF+
 ### Drone and a wall
 Hitting a wall is a pure loss.
 Suppose the wall is 10m away

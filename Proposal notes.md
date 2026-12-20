@@ -365,5 +365,7 @@ $$
  - Markov propery: future states only depends on current state and choices made now
 	 - *earlier path of each drone doesn't matter*
 
-**Transition step**: how state at time
-1. 
+**Transition step**: ${}s_{k } \to s_{k+1}{}$
+1. Both teams choose joint actions (${}u_{S}, u_{G}{}$) simultaneously
+2. Move each drone according to its dynamics
+3. 

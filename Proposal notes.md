@@ -374,4 +374,5 @@ $$
 - the Strikers reach ${}A \geq M{}$
 - time runs out (Guards win)
 - all Strikers have left the game (all arrived, or all destroyed)
-- 
+
+### Ns

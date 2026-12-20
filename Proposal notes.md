@@ -368,4 +368,9 @@ $$
 **Transition step**: ${}s_{k } \to s_{k+1}{}$
 1. Both teams choose joint actions (${}u_{S}, u_{G}{}$) simultaneously
 2. Move each drone according to its dynamics
-3. 
+3. Remove colliding drones, record arrivals
+
+**Game terminates:** when any of the following happens:
+- the Strikers reach ${}A \geq M{}$
+- time runs out (Guards win)
+- all Strikers have left the game ()

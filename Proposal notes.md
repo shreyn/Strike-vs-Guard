@@ -401,4 +401,5 @@ Aka stochastic policy
 How to get randomness?
 1. stochastic policy: network outputs a distribution over actions, drone samples from it
 2. population of policies: keep several deterministic policies, pick one at random with set probabilities at start
-3. 
+
+### Two meanings of "optimal policy"

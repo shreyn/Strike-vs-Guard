@@ -378,4 +378,6 @@ $$
 ### Nash Equilibrium
 **Best response**: suppose guard's policy ${}\pi_{G}{}$ is fixed and known. Now Striker faces an ordinary optimization problem (choose ${}\pi_{S}{}$ that gives the largest ${}J(\pi_{S}, \pi_{G}){}$).
 
-**Nash Equilibrium:** 
+**Nash Equilibrium:** a policy pair ${}(\pi^*_{S}, \pi^*_{G}){}$ where neither team can benefit by unilaterally changing its policy
+- "unilaterally": one team changes, the other stays put
+- Each policy is a best res

@@ -420,6 +420,7 @@ How to get randomness?
 
 ### Reach-avoid game
 *From a given starting point, who wins?*
-**One-on-one reach-avoid game:** from Striker perspective:
+#### One-on-one reach-avoid game: from Striker perspective:
 - Reach: get to target region ${}T{}$
 - Avoid: don't get destroyed (collide with guard, hit obstacle, leave arena)
+**State** ${}x{}$

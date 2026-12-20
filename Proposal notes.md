@@ -418,4 +418,6 @@ How to get randomness?
 2. Fine-tune toward a specific opponent (only when there is strong evidence about how they play)
 3. Always retain the ability to fall back to equilibrium policy
 
-### 
+### Reach-avoid game
+*From a given starting point, who wins?*
+**One-on-one reach-avoid game:** from stri

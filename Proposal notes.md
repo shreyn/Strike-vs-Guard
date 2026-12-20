@@ -391,3 +391,6 @@ $$
 1. max: *how well could the best possible Striker policy do against the current Guard policy*
 2. min: *how low could the best possible Guard policy push the payoff against the current Striker policy*
 - **Nash condition**: Expl = 0
+
+### Mixed strategies
+Aka stochastic policy

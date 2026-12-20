@@ -362,7 +362,7 @@ $$
 	 - alive flags: a record of who is still in the game (who collided or already arrived).
 	 - $A_k$: the number of arrivals so far. The Strikers need this to reach $M$.
 	 - $k$: the time step. It matters because of the time limit $T_{\max}$
- - Markov propery: future states only depends on current state and choices made now
+ - Markov property: future states only depends on current state and choices made now
 	 - *earlier path of each drone doesn't matter*
 
 **Transition step**: ${}s_{k } \to s_{k+1}{}$

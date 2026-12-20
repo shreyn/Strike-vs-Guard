@@ -364,4 +364,6 @@ $$
 	 - $k$: the time step. It matters because of the time limit $T_{\max}$
  - Markov propery: future states only depends on current state and choices made now
 	 - *earlier path of each drone doesn't matter*
-	 - 
+
+**Transition step**:
+

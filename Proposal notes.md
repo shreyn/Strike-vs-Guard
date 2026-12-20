@@ -433,4 +433,9 @@ $$
 l(x) \leq 0 \iff p_{S} \in T
 $$
 	 - negative / zero when the Striker is inside the target
-		 - Ex: ${}l(x) = ||p_S - c|| - r_T{}$
+	 - Ex: ${}l(x) = ||p_S - c|| - r_T{}$
+		 - Strikers distance to edge of target circle
+2. **Constraint function** ${}g(x){}$: the avoid part
+$$
+g(x) > 0 \iff \text{collision, obstacle hit, boun}
+$$

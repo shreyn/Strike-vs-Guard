@@ -333,3 +333,9 @@ Skipped for now
 
 
 ## Game-Theoretic Modeling
+### Setup
+**Game**: situation with:
+1. Players: decision makers
+2. Actions: what each player can choose
+3. Interaction: result depends on everyone's choices together
+4. Payoff: number saying how good the result is for each player

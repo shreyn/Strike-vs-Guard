@@ -354,4 +354,8 @@ $$
 - ${}\pi_{S}{}$: policy for Striker team
 
 **Markov game**: game played over time, what a state that summarizes the situation at each step
-- **State**: ${}s_{k}{}$ at time step ${}k{}$: everything 
+- **State**: ${}s_{k}{}$ at time step ${}k{}$: everything you need to know to continue the game from now on
+$$
+s_{k} = (\{ x_{i} \}_{i \text{ alive}}, \text{alive flags}, A_{k})
+$$
+

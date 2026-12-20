@@ -430,5 +430,7 @@ How to get randomness?
 *Note: negative means good for Striker, positive means bad*
 1. **Target function** ${}l(x){}$: the reach part
 $$
-l(x)
+l(x) \leq 0 \iff p_{S} \in T
 $$
+	 - negative / zero when the Striker is inside the target
+		 - Ex: ${}l(x) = ||p_S - c|| - r_T{}$

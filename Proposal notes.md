@@ -437,5 +437,7 @@ $$
 		 - Strikers distance to edge of target circle
 2. **Constraint function** ${}g(x){}$: the avoid part
 $$
-g(x) > 0 \iff \text{collision, obstacle hit, boun}
+g(x) > 0 \iff \text{collision, obstacle hit, boundary exit}
 $$
+	- For collision with Guard: ${}g(x) \geq d_c - ||p_S - p_G||{}$
+	- 

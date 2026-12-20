@@ -356,6 +356,9 @@ $$
 **Markov game**: game played over time, what a state that summarizes the situation at each step
 - **State**: ${}s_{k}{}$ at time step ${}k{}$: everything you need to know to continue the game from now on
 $$
-s_{k} = (\{ x_{i} \}_{i \text{ alive}}, \text{alive flags}, A_{k})
+s_{k} = (\{ x_{i} \}_{i \text{ alive}}, \text{alive flags}, A_{k}, k)
 $$
-
+	 - $\{x_i\}_{i\text{ alive}}$: the **state of every drone still alive** (position, and velocity if the model has it).
+	 - **alive flags:** a record of who is still in the game (who collided or already arrived).
+	 - $A_k$: the **number of arrivals so far**. The Strikers need this to reach $M$.
+	 - $k$: the **time step**. It matters because of the time limit $T_{\max}$

@@ -341,3 +341,8 @@ Skipped for now
 4. Payoff: number saying how good the result is for each player
 **Simultaneous:** all parties choose actions at the same time
 
+**Zero-sum**: when one player's gain = the other's loss
+$$
+\text{payoff}_{S} + \text{payoff}_{G} = 0
+$$
+=> *One number describes both players:*

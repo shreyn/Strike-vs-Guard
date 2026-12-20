@@ -427,3 +427,8 @@ How to get randomness?
 - joint state of the two drones
 - In T0: positions ${}(p_{S}, p_{G}){}$
 **Two scoring functions**:
+*Note: negative means good for Striker, positive means bad*
+1. **Target function** ${}l(x){}$: the reach part
+$$
+l(x)
+$$

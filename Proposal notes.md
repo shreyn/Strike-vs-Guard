@@ -346,3 +346,8 @@ $$
 \text{payoff}_{S} + \text{payoff}_{G} = 0
 $$
 => *One number describes both players:*
+- ${}J{}$: payoff to Striker
+- Then automatically, Guard's payoff is ${}-J{}$
+$$
+J(\pi_{S}, \pi_{G}) \text{ is maximized by the Striker, minimized by Guard}
+$$

@@ -423,4 +423,7 @@ How to get randomness?
 #### One-on-one reach-avoid game: from Striker perspective:
 - Reach: get to target region ${}T{}$
 - Avoid: don't get destroyed (collide with guard, hit obstacle, leave arena)
-**State** ${}x{}$
+**State** ${}x{}$:
+- joint state of the two drones
+- In T0: positions ${}(p_{S}, p_{G}){}$
+**Two scoring functions**:

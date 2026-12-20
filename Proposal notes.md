@@ -396,4 +396,6 @@ $$
 Aka stochastic policy
 **Pure strategy**: always picks the same action in the same situation
 **Mixed strategy**: picks among actions with probabilities
-- **Randomization**: makes you un
+- **Randomization**: makes you unpredictable, so there is nothing for the opponent to exploit
+- **Theorem**: every finite zero-sum game has an equilibrium once mixed strategies are allowed
+- 

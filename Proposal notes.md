@@ -398,4 +398,7 @@ Aka stochastic policy
 **Mixed strategy**: picks among actions with probabilities
 - **Randomization**: makes you unpredictable, so there is nothing for the opponent to exploit
 - **Theorem**: every finite zero-sum game has an equilibrium once mixed strategies are allowed
-- 
+How to get randomness?
+1. stochastic policy: network outputs a distribution over actions, drone samples from it
+2. population of policies: keep several deterministic policies, pick one at random with set probabilities at start
+3. 

@@ -384,4 +384,7 @@ $$
 In zero-sum, the equilibrium policies are **minmax policies**: "I'll pick policy whose worst case is as good as possible"
 - **Game value** ${}v^*{}$: payoff at equilibrium
 
-**Exploitability**: *a score for how far from equilibrium a pair of policies *
+**Exploitability**: *a score for how far from equilibrium a pair of policies is*
+$$
+\text{Expl}(\pi_{S}, \pi_{G}) = \text{max}_{\pi'_{S}} J(\pi'_{S}, \pi'_{G}) - \text{min}_{}
+$$

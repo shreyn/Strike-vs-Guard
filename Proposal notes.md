@@ -403,3 +403,4 @@ How to get randomness?
 2. population of policies: keep several deterministic policies, pick one at random with set probabilities at start
 
 ### Two meanings of "optimal policy"
+1. **Optimal in the equilibrium sense**

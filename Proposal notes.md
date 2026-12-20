@@ -353,4 +353,5 @@ J(\pi_{S}, \pi_{G}) \text{ is maximized by the Striker, minimized by Guard}
 $$
 - ${}\pi_{S}{}$: policy for Striker team
 
-**Markov game**:
+**Markov game**: game played over time, what a state that summarizes the situation at each step
+- **State**: ${}s_{k}{}$ at time step ${}k{}$: everything 

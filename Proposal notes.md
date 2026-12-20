@@ -381,4 +381,5 @@ $$
 **Nash Equilibrium:** a policy pair ${}(\pi^*_{S}, \pi^*_{G}){}$ where neither team can benefit by unilaterally changing its policy
 - "unilaterally": one team changes, the other stays put
 - Each policy is a best response to the other (neither side has a reason to change)
-
+In zero-sum, the equilibrium policies are **minmax policies**: "I'll pick policy whose worst case is as good as possible"
+- payoff at equil

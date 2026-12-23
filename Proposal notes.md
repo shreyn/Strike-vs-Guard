@@ -445,3 +445,4 @@ $$
 *${}l \leq 0{}$ means "Striker is in target", and ${}g>0{}$ means "something has gone wrong"*
 
 **Scoring one trajectory**:
+**

@@ -1,7 +1,6 @@
 # Strike vs Guard: my notes and contributions
 
-Personal notes and code for the **Strike vs Guard** research project. This repository is my own working space, not the
-project's official repository.
+Personal notes and code for the **Strike vs Guard** research project.
 
 ![four controllers, same scene](GCBF/docs/04_four_controllers.gif)
 

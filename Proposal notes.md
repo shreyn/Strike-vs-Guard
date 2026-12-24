@@ -445,4 +445,22 @@ $$
 *${}l \leq 0{}$ means "Striker is in target", and ${}g>0{}$ means "something has gone wrong"*
 
 **Scoring one trajectory**:
-**
+*the Striker needs to find a time ${}\tau{}$ at which it is inside the target region, and before which it has never collided*.
+1. At chosen time ${}\tau{}$, the Striker is in target (${}l \leq 0{}$).
+2. At **every** earlier moment ${}s \leq \tau{}$, there are no collisions ${}(g \leq 0){}$
+- Combining the two:
+	- Let one specific path of the game (state over time) be ${}\xi(){}$
+	- **Score:** 
+$$
+\text{max} \{ l(\xi(\tau)), \text{ max}_{s \in [0, \tau]} g(\xi(s))\}
+$$
+		- ${}l(\xi(\tau)){}$: how far we are from being in target at time ${}\tau{}$
+		- ${}\text{max}_{s \in [0, \tau]} g(\xi(s)){}$: worst moment so far (biggest violation)
+		- max: takes the worse of the two
+			- *max is ${}\leq 0{}$ iff both entries are ${}\leq 0{}$*
+				- "in the target at tau" and "never collided before"
+			- => **score is ${}\leq 0{}$ exactly when the Striker wins along that path**
+
+*But this is only for one fixed path, fixed ${}\tau{}$. Paths can depend on what both players do, and Striker can choose ${}\tau{}$*.
+
+

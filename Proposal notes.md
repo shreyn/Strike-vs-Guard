@@ -484,4 +484,11 @@ $$V(x)=\inf_{\text{Striker}}\ \sup_{\text{Guard}}\ \min_{\tau\in[0,T]}\ \max\Big
 - ${}\{ V \leq 0 \}:{}$ Striker's winning region
 	- Striker can reach the target without colliding, no matter how the Guard plays
 - ${}\{ V > 0 \}{}$: Guard's winning region
-- 
+
+*How do we actually compute V?*:
+1. Discrete-time **Bellman equation**
+2. Continuous-time **HJI equation**
+
+**Bellman equation**:
+*Split future into "now" and "everything after one step"*
+$$V(x)=\max\Big\{\,g(x),\ \min\Big\{\,l(x),\ \min_{u_S}\max_{u_G}\,V\big(f(x,u_S,u_G)\big)\Big\}\Big\}$$

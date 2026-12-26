@@ -386,7 +386,7 @@ In zero-sum, the equilibrium policies are **minmax policies**: "I'll pick policy
 
 **Exploitability**: *a score for how far from equilibrium a pair of policies is*
 $$
-\text{Expl}(\pi_{S}, \pi_{G}) = \text{max}_{\pi'_{S}} J(\pi'_{S}, \pi'_{G}) - \text{min}_{\pi'_{G}} J(\pi_{S}, \pi'_{G}) \geq 0
+\text{Expl}(\pi_{S}, \pi_{G}) = \text{max}_{\pi'_{S}} J(\pi'_{S}, \pi_{G}) - \text{min}_{\pi'_{G}} J(\pi_{S}, \pi'_{G}) \geq 0
 $$
 1. max: *how well could the best possible Striker policy do against the current Guard policy*
 2. min: *how low could the best possible Guard policy push the payoff against the current Striker policy*
@@ -464,3 +464,24 @@ $$
 *But this is only for one fixed path, fixed ${}\tau{}$. Paths can depend on what both players do, and Striker can choose ${}\tau{}$*.
 
 
+**Value function**: ${}V(x){}$: 
+*starting from state ${}x{}$, what score can the Striker force, if the Guard plays as well as possible against it?*
+1. Let Striker pick the best time ${}\tau{}$
+ - Fix both player's controls. Then path ${}\xi{}$ from ${}x{}$ is determinded.
+ - Striker only needs to arrive once, so it picks the best moment: 
+$$
+\min_{\tau\in[0,T]}\ \max\Big\{\,l\big(\xi(\tau)\big),\ \max_{s\in[0,\tau]}g\big(\xi(s)\big)\Big\}.
+$$
+	- min: single best moment along path
+2. Let both players choose controls
+ - Path isn't fixed, the two players push the score in opposite directions (Striker wants as small as possible, Guard wants as large as possible)
+$$V(x)=\inf_{\text{Striker}}\ \sup_{\text{Guard}}\ \min_{\tau\in[0,T]}\ \max\Big\{\,l\big(\xi(\tau)\big),\ \max_{s\in[0,\tau]}g\big(\xi(s)\big)\Big\}$$
+	- max{}: score of a path at time ${}\tau{}$
+	- min: Striker picks the best time
+	- sup_Guard: Guard picks the most damaging play
+	- inf_Striker: Striker picks the play that is best given that.
+2. Sign of V:
+- ${}\{ V \leq 0 \}:{}$ Striker's winning region
+	- Striker can reach the target without colliding, no matter how the Guard plays
+- ${}\{ V > 0 \}{}$: Guard's winning region
+- 

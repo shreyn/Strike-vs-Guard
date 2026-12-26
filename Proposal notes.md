@@ -505,6 +505,6 @@ $$\max\Big\{\ \min\big\{\partial_tV+H(x,\nabla V),\ l(x)-V\big\},\ g(x)-V\Big\}=
 	- H: rate under best play (striker minimized, Guard maximizes)
 V is in exactly one of three situations:
 1. Free region: ${}\partial_{t} V + H = 0{}$: *V is carried along the optimal play without changing*
-2. Reach binds: ${}V = l{}$: *Striker is better off stopping here*
-3. Avoid binds: ${}V = g{}$: *the constraint violation decides the value*
+2. Striker is at target: ${}V = l{}$: *Striker is better off stopping here*
+3. Violation happened: ${}V = g{}$: *the constraint violation decides the value*
 4. 

@@ -498,3 +498,13 @@ $$V(x)=\max\Big\{\,g(x),\ \min\Big\{\,l(x),\ \min_{u_S}\max_{u_G}\,V\big(f(x,u_S
 	- Striker either stops now (arrived, score l(x)) or continues
 	- Takes the better (smaller) of the two
 - max(g(x), ): avoid rule
+
+**Hamilton-Jacobi-Isaacs (HJI) equation:**
+$$\max\Big\{\ \min\big\{\partial_tV+H(x,\nabla V),\ l(x)-V\big\},\ g(x)-V\Big\}=0,\qquad H=\min_{u_S}\max_{u_G}\nabla V\cdot f(x,u_S,u_G).$$
+- $\nabla V\cdot f$: rate at which V changes as state moves
+	- H: rate under best play (striker minimized, Guard maximizes)
+V is in exactly one of three situations:
+1. Free region: ${}\partial_{t} V + H = 0{}$: *V is carried along the optimal play without changing*
+2. Reach binds: ${}V = l{}$: *Striker is better off stopping here*
+3. Avoid binds: ${}V = g{}$: *the constraint violation decides the value*
+4. 

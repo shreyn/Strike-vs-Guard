@@ -492,3 +492,9 @@ $$V(x)=\inf_{\text{Striker}}\ \sup_{\text{Guard}}\ \min_{\tau\in[0,T]}\ \max\Big
 **Bellman equation**:
 *Split future into "now" and "everything after one step"*
 $$V(x)=\max\Big\{\,g(x),\ \min\Big\{\,l(x),\ \min_{u_S}\max_{u_G}\,V\big(f(x,u_S,u_G)\big)\Big\}\Big\}$$
+- min max V(f()): "continue" option.
+	- Striker picks a control, Guard picks the worst reply, look up the value of resulting next state
+- min(l(x), continue): stop-or-continue choice
+	- Striker either stops now (arrived, score l(x)) or continues
+	- Takes the better (smaller) of the two
+- max(g(x), ): avoid rule

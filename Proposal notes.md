@@ -244,7 +244,7 @@ For drone ${}i{}$:
 	- Edge feature ${}z_{ij}{}$: relative position ${}p_{j} - p_{i}{}$, and, in T1, relative velocity ${}v_{j}-v_{i}{}$
 
 Now we have a graph around drone ${}i{}$. We still need to create a single number ${}h_{i}{}$ from it.
-$$q_{ij} = \psi_1(z_{ij}), \qquad q_i = \sum_j \underbrace{\operatorname{softmax}\big(\psi_2(q_{ij})\big)}_{w_{ij}}\;\psi_3(q_{ij}), \qquad h_i = \psi_4(q_i)$$
+$$q_{ij} = \psi_1(z_{ij}), \qquad q_i = \sum_j \underbrace{\operatorname{softmax}(\psi_2(q_{ij}))}_{w_{ij}}\;\psi_3(q_{ij}), \qquad h_i = \psi_4(q_i)$$
 - each ${}\psi{}$ is a neural net
 - **Basically a committee meeting**:
 	1. Each neighbor speaks seperately. 
@@ -470,12 +470,12 @@ $$
  - Fix both player's controls. Then path ${}\xi{}$ from ${}x{}$ is determinded.
  - Striker only needs to arrive once, so it picks the best moment: 
 $$
-\min_{\tau\in[0,T]}\ \max\Big\{\,l\big(\xi(\tau)\big),\ \max_{s\in[0,\tau]}g\big(\xi(s)\big)\Big\}.
+\min_{\tau\in[0,T]}\ \max\{\,l(\xi(\tau)),\ \max_{s\in[0,\tau]}g(\xi(s))\}.
 $$
 	- min: single best moment along path
 2. Let both players choose controls
  - Path isn't fixed, the two players push the score in opposite directions (Striker wants as small as possible, Guard wants as large as possible)
-$$V(x)=\inf_{\text{Striker}}\ \sup_{\text{Guard}}\ \min_{\tau\in[0,T]}\ \max\Big\{\,l\big(\xi(\tau)\big),\ \max_{s\in[0,\tau]}g\big(\xi(s)\big)\Big\}$$
+$$V(x)=\inf_{\text{Striker}}\ \sup_{\text{Guard}}\ \min_{\tau\in[0,T]}\ \max\{\,l(\xi(\tau)),\ \max_{s\in[0,\tau]}g(\xi(s))\}$$
 	- max{}: score of a path at time ${}\tau{}$
 	- min: Striker picks the best time
 	- sup_Guard: Guard picks the most damaging play

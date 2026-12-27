@@ -507,4 +507,12 @@ V is in exactly one of three situations:
 1. Free region: ${}\partial_{t} V + H = 0{}$: *V is carried along the optimal play without changing*
 2. Striker is at target: ${}V = l{}$: *Striker is better off stopping here*
 3. Violation happened: ${}V = g{}$: *the constraint violation decides the value*
-4. 
+
+***SUMMARY:***
+- ${}V(x,t){}$ *is a forecast: "from this situation, at this time, here is how the game ends if both sides play perfectly"*
+	- Negative -> Striker wins
+- HJI equation: statement that the value ${}V{}$ is a perfect forecast
+	- ${}V{}$ can change for two reasons: ${}\partial_{t}V{}$ (clock), and ${}\nabla V \cdot f{}$ (motion)
+	- Under perfect play they cancel: ${}\partial_{t}V + H{} = 0$
+	- Exceptions: Striker is in target (${}V = l{}$) or violation happened (${}V = g{}$)
+	- 

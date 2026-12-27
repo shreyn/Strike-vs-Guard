@@ -491,7 +491,7 @@ $$V(x)=\inf_{\text{Striker}}\ \sup_{\text{Guard}}\ \min_{\tau\in[0,T]}\ \max\{\,
 
 **Bellman equation**:
 *Split future into "now" and "everything after one step"*
-$$V(x)=\max\{\,g(x),\ \min\{\,l(x),\ \min_{u_S}\max_{u_G}\,V\big(f(x,u_S,u_G)\big)\}\}$$
+$$V(x)=\max\{\,g(x),\ \min\{\,l(x),\ \min_{u_S}\max_{u_G}\,V(f(x,u_S,u_G))\}\}$$
 - min max V(f()): "continue" option.
 	- Striker picks a control, Guard picks the worst reply, look up the value of resulting next state
 - min(l(x), continue): stop-or-continue choice
@@ -500,7 +500,7 @@ $$V(x)=\max\{\,g(x),\ \min\{\,l(x),\ \min_{u_S}\max_{u_G}\,V\big(f(x,u_S,u_G)\bi
 - max(g(x), ): avoid rule
 
 **Hamilton-Jacobi-Isaacs (HJI) equation:**
-$$\max\{\ \min\big\{\partial_tV+H(x,\nabla V),\ l(x)-V\big\},\ g(x)-V\}=0,\qquad H=\min_{u_S}\max_{u_G}\nabla V\cdot f(x,u_S,u_G).$$
+$$\max\{\ \min\{\partial_tV+H(x,\nabla V),\ l(x)-V\},\ g(x)-V\}=0,\qquad H=\min_{u_S}\max_{u_G}\nabla V\cdot f(x,u_S,u_G).$$
 - $\nabla V\cdot f$: rate at which V changes as state moves
 	- H: rate under best play (striker minimized, Guard maximizes)
 V is in exactly one of three situations:

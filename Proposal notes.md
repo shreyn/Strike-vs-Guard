@@ -515,4 +515,34 @@ V is in exactly one of three situations:
 	- ${}V{}$ can change for two reasons: ${}\partial_{t}V{}$ (clock), and ${}\nabla V \cdot f{}$ (motion)
 	- Under perfect play they cancel: ${}\partial_{t}V + H{} = 0$
 	- Exceptions: Striker is in target (${}V = l{}$) or violation happened (${}V = g{}$)
-	- 
+
+
+### Geometry with a Faster Striker
+#### Dominance Region ${}\Omega_{G}(p_{S}, p_{G}){}$
+Setup:
+- T0: ${}\dot{p} = u{}$
+- Striker speed ${}v_{S}{}$, Guard speed ${}v_{G}{}$, ${}\rho = \frac{v_{G}}{ v_{S}} < 1{}$
+	- *Guard is slower!*
+- ${}d_{c}{}$: collision distance
+
+*For a point ${}p{}$ on a map, who gets there first?:*
+- Striker needs to **reach** ${}p{}$:
+	- distance ${}||p-p_{S}||{}$
+	- time ${}\frac{||p-p_{S}||}{v_{S}}{}$
+- Guard only needs to **come within ${}d_{c}{}$ of p**: (that is enough to ram a Striker sitting there)
+	- distance ${}||p-p_{G}||-d_{c}{}$
+	- time ${}{}\frac{||p-p_{S}||-dc}{v_{S}}{}{}$
+
+**Guard's dominance region**: set of points where Guard is there no later than the Striker:
+$${}{}\frac{||p-p_{S}||-dc}{v_{S}}{}{} \leq {}\frac{||p-p_{S}||}{v_{S}}{}
+
+$$
+Multiply both sides by ${}v_{G}{}$, use ${}\rho{}$:
+$$
+\Omega_{G}(p_{S}, p_{G}) = \{ p : ||p-p_{G}|| - dc \leq \rho||p-p_{s}|| \}
+$$
+$$
+\Omega_{S} = \mathbb{R}^n \setminus \Omega_{G}
+$$
+
+

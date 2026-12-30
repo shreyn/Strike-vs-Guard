@@ -573,4 +573,20 @@ Assumptions: both teams T0, ${}v_{S} > v_{G}{}$, no obstacles, no time limit.
 	- To collide at ${}q{}$, the Guard would need to get within ${}d_{c}{}$ of q, which takes at least ${}||q-p_{C}||-d{}$ of travel
 	- But ${}q \not\in \Omega_{G}{}$ means ${}||q-p_{G}|| - d_{C} > \rho||q-p_{S}||{}$
 		- So the **Guard is too far to reach q in time!**
-	- 
+	- This holds at every point of the segment, so the Striker is never caught
+2. Being in ${}\Omega_{S}{}$ is not enough
+	*Since ${}\Omega_S{}$ is not convex, ${}p^* \in \Omega_{}S{}$ alone isn't enough. A target point directly behind the Guard is in ${}\Omega_{S}{}$, but the straight path to it runs through the Guard*
+	- The Striker can detour around the bubble
+	- But a longer path now gives the Guard time to move too
+3. Converse is hard
+	*When, and with which strategy, can the Guard keep every path to T blocked? This is harder for a slow defender since ${}\Omega_{G}{}$ shrinks as the Striker approaches*
+
+#### Strategic Corollaries
+1. Pursuit is hopeless, interception only happens from the front
+	- A Guard chasing a Striker loses ground at a rate at least ${}v_{S}- v_{G}{}$
+	- => if a Striker has already passed a Guard, that Guard is effectively out of the fight
+2. The bubble shrinks as the Striker closes in
+	- Since ${}r_{G} \propto ||p_{G} - p_{S}||{}$
+	- Favors **defense in depth**: outer layer that forces each Striker to commit to an axis early, and an inner layer as close to T
+3. Numbers are the Guard's currency
+4. 

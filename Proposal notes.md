@@ -599,3 +599,11 @@ Skipping rest of 4.5, 4.6.
 
 
 ## Safety Layer for the Adversarial Setting
+***The safety layer was built for friends. The strategy layer is built for enemies. When both are put on the same drone, three things go wrong:***
+1. Enemy doesn't cooperate: the "split evenly" part of safety can't happen
+2. Sometimes we want to hit an enemy
+3. The two layers can disagree: game layer says something, safety layer says something else
+
+***How do we make the safety layer work inside the game?***
+
+### Collision Types

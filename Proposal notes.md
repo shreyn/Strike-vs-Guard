@@ -589,4 +589,13 @@ Assumptions: both teams T0, ${}v_{S} > v_{G}{}$, no obstacles, no time limit.
 	- Since ${}r_{G} \propto ||p_{G} - p_{S}||{}$
 	- Favors **defense in depth**: outer layer that forces each Striker to commit to an axis early, and an inner layer as close to T
 3. Numbers are the Guard's currency
-4. 
+	- Several Guards' bubbles can block every straight path of a Striker to T, even when no single Guard can
+4. Speed is the Striker's currency
+	- Striker can switch axis faster than a Guard can reposition
+	- Striker always gets further than Guard does when it repositions
+5. When Striker is faster, outcome is determined by current geometry
+
+Skipping rest of 4.5, 4.6.
+
+
+## Safety Layer for the Adversarial Setting

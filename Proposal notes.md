@@ -558,3 +558,6 @@ Result is a disk ${}||p - c_{G}|| \leq r_{G}{}$, where
 $$
 c_G=\frac{p_G-\rho^2p_S}{1-\rho^2},\qquad r_G=\frac{\rho\,\|p_G-p_S\|}{1-\rho^2}
 $$
+
+- for equal speed (as ${}\rho \to 1{}$), ${}r_{G} \to \infty{}$
+- Bubble depends on distance: the closer the Striker comes, the smaller the bubble

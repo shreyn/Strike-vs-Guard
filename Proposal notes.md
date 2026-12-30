@@ -566,3 +566,11 @@ $$
 Assumptions: both teams T0, ${}v_{S} > v_{G}{}$, no obstacles, no time limit.
 
 1. A clear straight line means the Striker wins
+	*If some target point ${}p^* \in T{}$ can be reached by a straight segment from $p_S$ that does not intersect ${}\Omega_{G}{}$, the Striker wins by flying that segment at full speed.* 
+	***Proof***:
+	- Pick a point ${}q{}$ on the segment. Striker reaches it at time ${}t = ||q-p_{S}|| / v_{S}{}$
+	- In that time, Guard can have moved at most ${}v_{G}t = \rho||q-p_{S}||{}$ 
+	- To collide at ${}q{}$, the Guard would need to get within ${}d_{c}{}$ of q, which takes at least ${}||q-p_{C}||-d{}$ of travel
+	- But ${}q \not\in \Omega_{G}{}$ means ${}||q-p_{G}|| - d_{C} > \rho||q-p_{S}||{}$
+		- So the **Guard is too far to reach q in time!**
+	- 

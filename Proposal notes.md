@@ -534,7 +534,7 @@ Setup:
 	- time ${}{}\frac{||p-p_{S}||-dc}{v_{S}}{}{}$
 
 **Guard's dominance region**: set of points where Guard is there no later than the Striker:
-$${}{}\frac{||p-p_{S}||-dc}{v_{S}}{}{} \leq {}\frac{||p-p_{S}||}{v_{S}}{}
+$${}{}\frac{||p-p_{S}||-dc}{v_{G}}{}{} \leq {}\frac{||p-p_{S}||}{v_{S}}{}
 
 $$
 Multiply both sides by ${}v_{G}{}$, use ${}\rho{}$:
@@ -545,4 +545,4 @@ $$
 \Omega_{S} = \mathbb{R}^n \setminus \Omega_{G}
 $$
 
-
+#### Apollonius circle

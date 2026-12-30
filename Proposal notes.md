@@ -531,10 +531,10 @@ Setup:
 	- time ${}\frac{||p-p_{S}||}{v_{S}}{}$
 - Guard only needs to **come within ${}d_{c}{}$ of p**: (that is enough to ram a Striker sitting there)
 	- distance ${}||p-p_{G}||-d_{c}{}$
-	- time ${}{}\frac{||p-p_{S}||-dc}{v_{S}}{}{}$
+	- time ${}{}\frac{||p-p_{S}||-dc}{v_{G}}{}{}$
 
 **Guard's dominance region**: set of points where Guard is there no later than the Striker:
-$${}{}\frac{||p-p_{S}||-dc}{v_{G}}{}{} \leq {}\frac{||p-p_{S}||}{v_{S}}{}
+$${}{}\frac{||p-p_{G}||-d_{c}}{v_{G}}{}{} \leq {}\frac{||p-p_{S}||}{v_{S}}{}
 
 $$
 Multiply both sides by ${}v_{G}{}$, use ${}\rho{}$:
@@ -561,3 +561,8 @@ $$
 
 - for equal speed (as ${}\rho \to 1{}$), ${}r_{G} \to \infty{}$
 - Bubble depends on distance: the closer the Striker comes, the smaller the bubble
+
+#### Dominance regions with a faster Striker
+Assumptions: both teams T0, ${}v_{S} > v_{G}{}$, no obstacles, no time limit.
+
+1. A clear straight line means the Striker wins

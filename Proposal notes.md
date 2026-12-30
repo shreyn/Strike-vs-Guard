@@ -546,3 +546,15 @@ $$
 $$
 
 #### Apollonius circle
+*Simplify: set ${}d_{c} = 0{}$*.
+$$
+\Rightarrow \Omega_{G} = \{  p : ||p - p_{G}|| \leq \rho ||p-p_{S}|| \}
+$$
+Square both sides:
+$$
+\Rightarrow ||p-p_{G}||^2 \leq \rho ^2 ||p-p_{S}||^2 \iff (1-\rho^2)||p||^2 - 2p \cdot (p_{G} - \rho^2 p_{S}) + ||p_{G}||^2 - \rho^2 ||p_{S}||^2 \leq 0
+$$
+Result is a disk ${}||p - c_{G}|| \leq r_{G}{}$, where 
+$$
+c_G=\frac{p_G-\rho^2p_S}{1-\rho^2},\qquad r_G=\frac{\rho\,\|p_G-p_S\|}{1-\rho^2}
+$$

@@ -607,3 +607,10 @@ Skipping rest of 4.5, 4.6.
 ***How do we make the safety layer work inside the game?***
 
 ### Collision Types
+*Some collisions are always a disaster, some might be forced on us by an enemy, and some we actually want*
+
+| We collide with...          | What we lose      | What the other side loses | Net             |
+| --------------------------- | ----------------- | ------------------------- | --------------- |
+| A teammate                  | two of our drones | nothing                   | pure loss       |
+| An obstacle or the boundary | one of our drones | nothing                   | pure loss       |
+| An enemy                    | one of our drones | one of theirs             | **an exchange** |

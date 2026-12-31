@@ -672,3 +672,12 @@ $$\inf_{\|d_k\|\le\bar d}\nabla_{x_k}h\,\big(f(x_k)+g(x_k)d_k\big)=\nabla_{x_k}h
 		- ***Worst Case = what the enemy does by default minus (its max command size * how strongly its command can move my h)***
 
 Skipping 5 steps (training details)
+
+Skipping to section 6:
+
+
+
+## Opponent World Models and Intent Recognition
+
+
+

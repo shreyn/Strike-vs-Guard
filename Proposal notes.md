@@ -614,3 +614,20 @@ Skipping rest of 4.5, 4.6.
 | A teammate                  | two of our drones | nothing                   | pure loss       |
 | An obstacle or the boundary | one of our drones | nothing                   | pure loss       |
 | An enemy                    | one of our drones | one of theirs             | **an exchange** |
+
+1. Teammate: hard constraint
+	- Pure loss
+	- Handled with cooperative GCBF
+ 2. Obstacle or boundary: hard constraint
+	- Pure loss
+3. Enemy, not engaged: robust constraint
+	- "may be rammed"
+	- **robust constraint:** safety rule must hold **even against the worst thing the enemy could do**
+		- "tunable" set of enemy abilities
+4. Enemy, engaged: interception goal
+	- deliberate ramming
+	- Interception objective (done by game layer)
+
+$$
+\text{constraints}_{i} = \left\{  \text{teammates}  \right\} \cup \{  \text{obstacles, boundary} \} \cup \{ \text{enemies not engaged} \}
+$$

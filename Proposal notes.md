@@ -644,6 +644,7 @@ $$\dot h_i=\underbrace{\nabla_{x_i}h\,F(x_i,u_i)}_{\text{me}}+\underbrace{\sum_{
 	- Me: We know the command ${}u_{i}{}$ (we choose it)
 	- Teammates: We know the command (they run the shared policy ${}\pi_{\phi}{}$)
 	- Opponents: We **don't** know their command (${}d_{k}{}$ is unknown)
+		- 
 
 Demand the rule for the worse case:
 - Since ${}d_{k}{}$ unknown, assume the worst case from the allowed set ${}D{}$ (opponent capability set)
@@ -651,8 +652,22 @@ $$
 \text{inf}_{d \in D} \dot{h}_{i} + \alpha(h_{i}) \geq 0
 $$
 	- *Pick the enemy command that hurts the most, and the rule still must pass*
+		- "hurts the most" => pushes ${}h {}$ down the most
 
 "Worst case" has a closed form:
 - Take ${}D = \{ ||d_{k}||_{2} \leq \bar{d} \}{}$
 	- Enemy can command anything up to size ${}\bar{d}{}$
 $$\inf_{\|d_k\|\le\bar d}\nabla_{x_k}h\,\big(f(x_k)+g(x_k)d_k\big)=\nabla_{x_k}h\,f(x_k)-\bar d\,\big\|g(x_k)^{\!\top}\nabla_{x_k}h^{\!\top}\big\|_2.$$
+		- Recall:
+			- $\nabla_{x_k}h\,f(x_k)$: what the enemy does with no command (drift)
+			- $\nabla_{x_k}h\,g(x_k)\,d_k$: the part the enemy steers with ${}d_{k}{}$
+				- This is just a dot product: 
+					- Let $w \;=\; g(x_k)^{\top}\nabla_{x_k}h^{\top}.$
+						- *enemy's lever on my danger meter*
+						- *points in the direction the enemy's command must go to raise my h the most*
+					- Then $\nabla_{x_k}h\,g(x_k)\,d_k \;=\; w\cdot d_k.$
+						- 
+		- Now notice full strength is ${||d_{k}|| = \bar{d}}$
+			- Therefore, $\inf_{\|d_k\|\le\bar d} w\cdot d_k \;=\; -\,\bar d\,\|w\|.$
+		- ***Worst Case = what the enemy does by default minus (its max command size * how strongly its command can move my h)***
+		- 

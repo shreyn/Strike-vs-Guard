@@ -670,4 +670,5 @@ $$\inf_{\|d_k\|\le\bar d}\nabla_{x_k}h\,\big(f(x_k)+g(x_k)d_k\big)=\nabla_{x_k}h
 		- Now notice full strength is ${||d_{k}|| = \bar{d}}$
 			- Therefore, $\inf_{\|d_k\|\le\bar d} w\cdot d_k \;=\; -\,\bar d\,\|w\|.$
 		- ***Worst Case = what the enemy does by default minus (its max command size * how strongly its command can move my h)***
-		- 
+
+Skipping 5 steps (training details)

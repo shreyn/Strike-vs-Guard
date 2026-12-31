@@ -631,3 +631,17 @@ Skipping rest of 4.5, 4.6.
 $$
 \text{constraints}_{i} = \left\{  \text{teammates}  \right\} \cup \{  \text{obstacles, boundary} \} \cup \{ \text{enemies not engaged} \}
 $$
+### Robust GCBF
+*One difference: for enemies, require the rule to hold no matter what command the enemy sends, within a bounded set of possible commands*
+
+Split ${}\dot{h}_{i}{}$ by who the neighbor is:
+- Recall drone i's danger meter changes because its neighbors move: 
+$$
+\dot{h}_{i} = \sum_{j \in N_{i}} \frac{\partial h}{\partial x_{j}} \dot{x}_{j}
+$$
+- We can rewrite this into 3 kinds of neighbors: 
+$$\dot h_i=\underbrace{\nabla_{x_i}h\,F(x_i,u_i)}_{\text{me}}+\underbrace{\sum_{j\in\mathcal N_i^{\text{team}}}\nabla_{x_j}h\,F(x_j,\pi_\phi)}_{\text{teammates: same policy}}+\underbrace{\sum_{k\in\mathcal N_i^{\text{opp}}}\nabla_{x_k}h\,\big(f(x_k)+g(x_k)d_k\big)}_{\text{opponents: unknown input }d_k}.$$
+	- Me: We know the command ${}u_{i}{}$ (we choose it)
+	- Teammates: We know the command (they run the shared policy ${}\pi_{\phi}{}$)
+	- Opponents: We **don't** know their command (${}d_{k}{}$ is unknown)
+	- 

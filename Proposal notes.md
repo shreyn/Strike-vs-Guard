@@ -678,6 +678,12 @@ Skipping to section 6:
 
 
 ## Opponent World Models and Intent Recognition
+*We have so far assumed the opponent is either the worst-case (safety layer) or a perfect player (equilibrium).*
+*But a real opponent is neither!*
+***Can we learn who the opponent actually is, and quickly enough to use it?***
+1. True capabilities
+2. Current intent
+3. Likely next actions
 
 
 

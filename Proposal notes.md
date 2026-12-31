@@ -644,4 +644,15 @@ $$\dot h_i=\underbrace{\nabla_{x_i}h\,F(x_i,u_i)}_{\text{me}}+\underbrace{\sum_{
 	- Me: We know the command ${}u_{i}{}$ (we choose it)
 	- Teammates: We know the command (they run the shared policy ${}\pi_{\phi}{}$)
 	- Opponents: We **don't** know their command (${}d_{k}{}$ is unknown)
-	- 
+
+Demand the rule for the worse case:
+- Since ${}d_{k}{}$ unknown, assume the worst case from the allowed set ${}D{}$ (opponent capability set)
+$$
+\text{inf}_{d \in D} \dot{h}_{i} + \alpha(h_{i}) \geq 0
+$$
+	- *Pick the enemy command that hurts the most, and the rule still must pass*
+
+"Worst case" has a closed form:
+- Take ${}D = \{ ||d_{k}||_{2} \leq \bar{d} \}{}$
+	- Enemy can command anything up to size ${}\bar{d}{}$
+$$\inf_{\|d_k\|\le\bar d}\nabla_{x_k}h\,\big(f(x_k)+g(x_k)d_k\big)=\nabla_{x_k}h\,f(x_k)-\bar d\,\big\|g(x_k)^{\!\top}\nabla_{x_k}h^{\!\top}\big\|_2.$$

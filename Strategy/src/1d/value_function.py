@@ -20,7 +20,7 @@ def collision_score(striker_index, guard_index): #g(x)
 def next_indices(index, step):
     return [max(index - step, 0), index, min(index + step, NUM_POINTS - 1)]  # left, stay, right
 
-def first_guess():
+def first_guess(): #V_0 = max(l, g): Striker only wins if it has already won
     value = np.zeros((NUM_POINTS, NUM_POINTS))
     for i in range(NUM_POINTS):
         for j in range(NUM_POINTS):
@@ -38,7 +38,7 @@ V_new(x) = max{g(x), min{l(x), min_uS max_uG V(x_next)}}
 - min{l, ..}: if Striker is in target already, it won
 - max{g, ...}: if they've collided, nothing else matters
 
-Repeat until the table stops changing
+repeat until the table stops changing
 """
 def improve(value):
     new_value = np.zeros((NUM_POINTS, NUM_POINTS))

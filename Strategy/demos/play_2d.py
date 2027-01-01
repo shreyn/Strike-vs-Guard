@@ -6,7 +6,9 @@ from matplotlib.widgets import Button
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "2d"))  # so we can import sim.py
 import sim
+import play_value
 
+FRAMES_PER_STEP = 10  # smooths the animation between the 0.5 s steps
 starts = {"striker": np.array([5.0, 9.0]), "guard": np.array([6.0, 4.0])}
 trails = {"striker": [], "guard": []}
 dragging = None
@@ -40,7 +42,9 @@ def reset():
     frames.clear()
     trails["striker"].clear()
     trails["guard"].clear()
-    ax.set_title("Drag the drones, then press Play")
+    for name in starts:
+        starts[name] = play_value.snap(starts[name])  # the table only knows grid points
+    ax.set_title("V says: " + play_value.predicted_winner(starts["striker"], starts["guard"]) + " wins")
     draw(starts["striker"], starts["guard"])
 
 def on_press(event):
@@ -66,8 +70,10 @@ def on_play(event):
     global winner
     reset()
     history = [(starts["striker"], starts["guard"])]
-    winner = sim.play(starts["striker"], starts["guard"], history=history)
-    frames.extend(history)
+    winner = sim.play(starts["striker"], starts["guard"], play_value.striker_policy, play_value.guard_policy, play_value.TIME_STEP, history)
+    for (striker, guard), (next_striker, next_guard) in zip(history[:-1], history[1:]):
+        for fraction in np.linspace(0, 1, FRAMES_PER_STEP):
+            frames.append((striker + fraction * (next_striker - striker), guard + fraction * (next_guard - guard)))
     timer.start()
 
 def next_frame():
@@ -81,11 +87,11 @@ def next_frame():
     trails["guard"].append(guard)
     draw(striker, guard)
 
-timer = fig.canvas.new_timer(interval=20)
-timer.add_callback(next_frame)
 def on_reset(event):
     reset()
 
+timer = fig.canvas.new_timer(interval=20)
+timer.add_callback(next_frame)
 play_button = Button(fig.add_axes([0.28, 0.03, 0.2, 0.06]), "Play")
 play_button.on_clicked(on_play)
 reset_button = Button(fig.add_axes([0.52, 0.03, 0.2, 0.06]), "Reset")

@@ -33,13 +33,21 @@ def in_arena(position):
 def striker_policy(striker, guard):
     return velocity_towards(striker, TARGET_CENTER, STRIKER_SPEED)  # fly straight at the target
 
-def guard_policy(striker, guard):
-    path = TARGET_CENTER - striker
-    fraction = np.clip(np.dot(guard - striker, path) / np.dot(path, path), 0.0, 1.0)
-    block_point = striker + fraction * path  # nearest point of the Striker's straight path
-    if np.linalg.norm(block_point - guard) < 0.1:
-        block_point = striker  # already on the path, so go at the Striker
-    return velocity_towards(guard, block_point, GUARD_SPEED)
+"""
+Dominance region: ||q - p_G|| - d_c <= rho ||q-pS||
+=> flies to the first point q of the path that lies inside Omega_G
+
+"""
+def guard_policy(striker, guard): 
+    distance_to_center = np.linalg.norm(TARGET_CENTER - striker)
+    direction = (TARGET_CENTER - striker) / distance_to_center
+    distances_along_path = np.linspace(0, distance_to_center - TARGET_RADIUS, 200)
+    path_points = striker + distances_along_path[:, None] * direction
+    speed_ratio = GUARD_SPEED / STRIKER_SPEED
+    shortfall = np.linalg.norm(path_points - guard, axis=1) - COLLISION_DISTANCE - speed_ratio * distances_along_path  # <= 0 means inside Omega_G
+    reachable = np.where(shortfall <= 0)[0]
+    best = reachable[0] if len(reachable) > 0 else np.argmin(shortfall)
+    return velocity_towards(guard, path_points[best], GUARD_SPEED)
 
 def play(striker, guard, striker_moves=striker_policy, guard_moves=guard_policy, time_step=TIME_STEP, history=None):
     if np.linalg.norm(striker - guard) <= COLLISION_DISTANCE:

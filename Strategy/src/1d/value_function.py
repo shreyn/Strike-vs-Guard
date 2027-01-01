@@ -6,14 +6,14 @@ from sim import STRIKER_SPEED, GUARD_SPEED, COLLISION_DISTANCE, LINE_LENGTH, TAR
 GRID_SPACING = 0.1
 TIME_STEP = 0.2
 NUM_POINTS = int(LINE_LENGTH / GRID_SPACING) + 1
-STRIKER_STEP = round(STRIKER_SPEED * TIME_STEP / GRID_SPACING)  # grid cells per move
+STRIKER_STEP = round(STRIKER_SPEED * TIME_STEP / GRID_SPACING)  #grid cells per move
 GUARD_STEP = round(GUARD_SPEED * TIME_STEP / GRID_SPACING)
 positions = np.arange(NUM_POINTS) / 10
 
-def target_score(striker_index):
+def target_score(striker_index): #l(x)
     return positions[striker_index] - TARGET_EDGE  # <= 0 in the target
 
-def collision_score(striker_index, guard_index):
+def collision_score(striker_index, guard_index): #g(x)
     gap = abs(positions[striker_index] - positions[guard_index])
     return COLLISION_DISTANCE + GRID_SPACING / 2 - gap  # > 0 if collided (touching counts)
 

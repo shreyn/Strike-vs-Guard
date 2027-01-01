@@ -27,6 +27,19 @@ def first_guess():
             value[i, j] = max(target_score(i), collision_score(i, j))
     return value
 
+"""
+V is a table with one real number per pair (pS, pG)
+- V>0: Guard wins
+- V<=0: Striker wins
+
+V_new(x) = max{g(x), min{l(x), min_uS max_uG V(x_next)}}
+- max_uG: for one Striker move, assume the Guard gives worst reply
+- min_uS: Striker picks best move, knowing above
+- min{l, ..}: if Striker is in target already, it won
+- max{g, ...}: if they've collided, nothing else matters
+
+Repeat until the table stops changing
+"""
 def improve(value):
     new_value = np.zeros((NUM_POINTS, NUM_POINTS))
     for i in range(NUM_POINTS):

@@ -17,25 +17,24 @@ def guard_policy(striker, guard):
     if striker > guard: return GUARD_SPEED  #Striker is to the right
     return -GUARD_SPEED
 
-def play(striker, guard):
-    if abs(striker - guard) <= COLLISION_DISTANCE: #collision
+def play(striker, guard, striker_moves=striker_policy, guard_moves=guard_policy, time_step=TIME_STEP):
+    if round(abs(striker - guard), 6) <= COLLISION_DISTANCE:
         return "Guard"
-    if striker <= TARGET_EDGE: #Striker reaches target
+    if striker <= TARGET_EDGE:
         return "Striker"
-    for step in range(int(TIME_LIMIT / TIME_STEP)):
-        #T0 (p_next = p + v*t):
-        new_striker = striker + striker_policy(striker, guard) * TIME_STEP 
-        new_guard = guard + guard_policy(striker, guard) * TIME_STEP
-        if closest_distance(striker - guard, new_striker - new_guard) <= COLLISION_DISTANCE: #collision
+    for step in range(int(TIME_LIMIT / time_step)):
+        new_striker = round(striker + striker_moves(striker, guard) * time_step, 6)  #rounding removes tiny decimal errors
+        new_guard = round(guard + guard_moves(striker, guard) * time_step, 6)
+        if closest_distance(round(striker - guard, 6), round(new_striker - new_guard, 6)) <= COLLISION_DISTANCE:
             return "Guard"
         striker, guard = new_striker, new_guard
-        if striker < 0 or striker > LINE_LENGTH: #Striker leaves boundary
+        if striker < 0 or striker > LINE_LENGTH:
             return "Guard"
-        if guard < 0 or guard > LINE_LENGTH: #Guard leaves boundary
+        if guard < 0 or guard > LINE_LENGTH:
             return "Striker"
-        if striker <= TARGET_EDGE: #Striker reaches target
+        if striker <= TARGET_EDGE:
             return "Striker"
-    return "Guard"  #time ran out
+    return "Guard"  # time ran out
 
 if __name__ == "__main__":
     test_starts = [(8.0, 4.0), (4.0, 8.0), (4.0, 0.0), (6.0, 0.0)]

@@ -23,6 +23,7 @@ The Striker also wins if the Guard leaves the arena.
 | [`src/1d/sim.py`](src/1d/sim.py) | The referee: moves both drones and decides the winner. On its own it runs simple scripted policies (Striker flies at the target, Guard flies at the Striker). |
 | [`src/1d/value_function.py`](src/1d/value_function.py) | Computes the value function `V(striker, guard)` on a grid and plots who wins from every start. |
 | [`src/1d/play_value.py`](src/1d/play_value.py) | Both drones pick moves by reading `V`, and the referee checks the winner against `V` from every grid start. |
+| [`src/1d/plot_value.py`](src/1d/plot_value.py) | Plots `V` as a 3D surface with games drawn on it, and saves `value_moves.png`. |
 
 ## How `V` works
 
@@ -49,6 +50,7 @@ cd Strategy/src/1d
 python sim.py              # four test starts with the scripted policies
 python value_function.py   # solve V, print the same four starts, save value.png
 python play_value.py       # check the referee against V from every start
+python plot_value.py       # 3D plot of V with games, save value_moves.png
 ```
 
 ## Results
@@ -57,6 +59,10 @@ python play_value.py       # check the referee against V from every start
 
 - The solver stops changing after 38 sweeps.
 - When both drones play from `V`, the referee agrees with `V` on all 10201 grid starts.
+
+![V as a surface, with games played from it](src/1d/value_moves.png)
+
+- Height is `V`. Each black line is one game played from `V`, shown from its start (dot) in the direction of the arrows.
 
 ## Limitations
 

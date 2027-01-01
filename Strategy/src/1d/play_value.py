@@ -4,6 +4,26 @@ from value_function import solve, next_indices, GRID_SPACING, TIME_STEP, STRIKER
 
 value = solve()
 
+"""
+Builds V table above
+
+Then both drones read it to choose moves (either left, stay, or right)
+- STriker wants a small V. For each of its moves, it checks Guard's worst reply, then takes the best of those
+    Ex: Striker \ Guard	left	stay	right	worst case (largest)
+                left	-2.0	-1.0	0.5	    0.5
+                stay	-0.3	-0.2	-0.1	-0.1
+                right	0.4	    -1.5	0.2	    0.4
+    - Look at each row, take the largets number: Guard's best reply
+    - Look down last col, take the smallest
+    => Striker choose Stay
+=> min_uS max_uG V(next)
+    
+Checks that winner matches the table
+
+NOTICE: V already accounts for the whole rest of the game (can't be lured into a losing position)
+"""
+
+
 def best_striker_index(i, j):
     worst_cases = []
     for next_i in next_indices(i, STRIKER_STEP):

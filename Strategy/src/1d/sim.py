@@ -17,6 +17,12 @@ def guard_policy(striker, guard):
     if striker > guard: return GUARD_SPEED  #Striker is to the right
     return -GUARD_SPEED
 
+"""
+1. Asks each policy for a velocity command
+2. moves both drones
+3. Checks for a collision / someone leaving boundary / Striker reaching target
+4. Repeats until someone wins / time runs out
+"""
 def play(striker, guard, striker_moves=striker_policy, guard_moves=guard_policy, time_step=TIME_STEP):
     if round(abs(striker - guard), 6) <= COLLISION_DISTANCE:
         return "Guard"

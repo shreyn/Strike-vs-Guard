@@ -9,7 +9,7 @@ Builds V table above
 
 Then both drones read it to choose moves (either left, stay, or right)
 - STriker wants a small V. For each of its moves, it checks Guard's worst reply, then takes the best of those
-    Ex: Striker \ Guard	left	stay	right	worst case (largest)
+    Ex: Striker / Guard	left	stay	right	worst case (largest)
                 left	-2.0	-1.0	0.5	    0.5
                 stay	-0.3	-0.2	-0.1	-0.1
                 right	0.4	    -1.5	0.2	    0.4

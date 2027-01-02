@@ -11,3 +11,36 @@ Guard wins: on time window ${}[0, T]{}$ if there is no time ${}\tau \leq T{}$ at
 - Stopped:
 	- Guard rams: ${}||p_{S}- p_{G}|| \leq d_{c}{}$
 	- Striker hits obstacles / leaves arena
+
+### Two Layers
+**Game layer**:
+$$
+u_{game} = \pi_{G}(x) \in U_{G}
+$$
+- "optimal move" from HJI
+
+**Safety filter**:
+$$
+u_{safe} = \kappa(x, z, u_{game}) = \text{argmin}_{u \in U_{safe}(x, z)} ||u - u_{game}||^2
+$$
+- ${}z{}$: everything else the filter sees
+- *send the safe command closest to the one you want*
+	- ${}U_{safe} \subseteq U_{G}{}$: set of commands that pass every safety rule
+
+### Deviation
+Filter's correction: 
+$$
+d = u_{safe} - u_{game} \implies \text{ Guard actually flies} \quad \dot{p_{G}} = u_{game} + d
+$$
+- If ${}u_{game}{}$ already is in ${}U_{safe}{}$, then ${}d=0{}$
+
+Ex:
+- Guard at origin, teammate to left, so unit vector from teammate to me is ${}e = [1,0]{}$
+- Rule is ${}e \cdot u \geq 0{}$ => ${}u_{x} \geq 0{}$ (don't move towards teammate, makes sense)
+- Suppose now, the game layer wants ${}u_{game} = [-0.5, 0.2]{}$
+	- This breaks the rule (${}u_{x} = -0.5 < 0{}$)
+	- Therefore, filter projects onto halfplane => ${}u_{safe} = [0, 0.2]{}$
+	- Deviation ${}d = [0.5, 0]{}$, size 0.5
+
+***The pair game only sees x, but correction d depends on z (where teammate is) (WHY: d depends on u_safe, which depends on z). So two situations with the same x, but with different teammate positions give different d. => game can't predict d! So we treat it as an unknown disturbance.***
+

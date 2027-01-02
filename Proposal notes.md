@@ -3,7 +3,7 @@ Table of Contents:
 [[#Game Setup]]
 [[#GCBF, GCBF+]]
 [[#Game-Theoretic Modeling]]
-## Fundementals
+## Fundamentals
 **State** ${}x{}$: vector that describes a drone at this instant. 
 - In 2D:
 	- Position ${}p = (p_{x}, p_{y}){}$

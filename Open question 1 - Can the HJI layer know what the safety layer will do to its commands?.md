@@ -51,8 +51,8 @@ Now compute V with a smaller control set:
 $$
 U_{G} \ominus B(\delta) = \{ u : u + B(\delta) \subseteq U_{G} \}
 $$
-- ${}B(\delta){}$: in T0: ball of radius ${}v_{G}-\delta{}$ (slower Guard)
-The resulting winning region is: 
+- in T0: ball of radius ${}v_{G}-\delta{}$ (slower Guard)
+The resulting winning region is (V computed with smaller set): 
 $$
 W_{\delta} = \{ V > 0 \}
 $$
@@ -63,3 +63,6 @@ $$
 => *Start anywhere in the winning region computed with the weaker Guard. Then there exists a Guard strategy that wins, no matter how the Striker plays, no matter what nudges the safety layer applies, up to at most ${}\delta{}$*.
 
 Also need to therefore prove: the real filter actually stays within ${}\delta{}$
+
+
+

@@ -1,8 +1,10 @@
 Table of Contents:
-[[#Fundementals]]
+[[#Fundamentals]]
 [[#Game Setup]]
 [[#GCBF, GCBF+]]
 [[#Game-Theoretic Modeling]]
+[[#Safety Layer for the Adversarial Setting]]
+[[#Opponent World Models and Intent Recognition]]
 ## Fundamentals
 **State** ${}x{}$: vector that describes a drone at this instant. 
 - In 2D:
@@ -648,7 +650,7 @@ Skipping rest of 4.6.
 	- Interception objective (done by game layer)
 
 $$
-\text{constraints}_{i} = \left\{  \text{teammates}  \right\} \cup \{  \text{obstacles, boundary} \} \cup \{ \text{enemies not engaged} \}
+\text{constraints}_{i} = \{  \text{teammates}  \} \cup \{  \text{obstacles, boundary} \} \cup \{ \text{enemies not engaged} \}
 $$
 ### Robust GCBF
 *One difference: for enemies, require the rule to hold no matter what command the enemy sends, within a bounded set of possible commands*
@@ -742,6 +744,7 @@ Add a cost for crossing paths when doing the matching.
 1. True capabilities
 2. Current intent
 3. Likely next actions
+
 
 
 

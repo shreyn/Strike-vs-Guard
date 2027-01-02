@@ -1,5 +1,5 @@
 "incorporating safety layer deviation as a disturbance in the HJI so that the assignment layer’s guarantees survive safety-layer intervention (Section 5.5)"
-## Setup
+### Setup
 *One-on-one T0 reach-avoid game.*
 - State: ${}x = (p_{S}, p_{G}){}$
 - Dynamics (T0): each drone picks its own velocity: ${}u = \dot{p}{}$
@@ -64,3 +64,23 @@ $$
 
 Also need to therefore prove: the real filter actually stays within ${}\delta{}$
 
+### Idea: Merge deviation and Striker into one opponent
+Since we can't predict ${}d{}$ (depends on where teammates are), it seems like a new kind of game
+
+Notice the deviation is "against" the Guard.
+Therefore, can regroup:
+- Team Guard: picks ${}u_{game} \in U_G{}$
+- Team Opponent: picks ${}u_{S}, d{}$
+Now we have an ordinary two-player game! => can use HJI stuff
+
+
+
+
+### Roadmap from here
+1. Check literature
+	- Read Fisac et al. (reach-avoid HJI theory), Chipade et al. (assignment + CBF filter), Choi et al. (robust control barrier value functions)
+	- Figure out what is already proven
+2. Build the actual winning Guard strategy
+3. Figure out how to get ${}\delta$ (real filter needs to stay within it)
+4. Test numerically
+5. 

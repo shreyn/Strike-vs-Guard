@@ -698,7 +698,39 @@ Skipping 5.4
 
 
 ### Cross-Layer Consistency: Treating Safety-Layer Deviation as a Disturbance
+*The Guard-wins argument is a chain, each assumes the one before:*
+1. one-on-on HJI (Guard i beats Striker j from here (${}w_{ij} =1{}$))
+	- Assumes Guard ${}i{}$ actually flies that strategy
+2. matching says: ${}\mu(s) \geq K_{G}{}$
+	- Assumes Guards don't interfere
+3. Conclusion: Guards win
 
+*But with safety layer: two Guards heading to different Strikers can have crossing paths! Then teammate constraint makes the filter push them apart*.
+=> *Can push a Guard out of its one-on-one dominance region*
+
+#### 1. Deviation as disturbance
+Assume the safety layer never moves the command by more than ${}\delta_{u}{}$: 
+$$
+||u_{safe} - u_{game}|| \leq \delta_{u}
+$$
+Then **shrink the control set** when solving the one-on-one HJI: 
+$$
+U\ \ominus\ B(\delta_u)=\{\,u:\ u+B(\delta_u)\subseteq U\,\}.
+$$
+- *Keep only the commands that still stay inside U, after a nudge of size ${}\delta_{u}{}$, in a ball (any direction)*
+Therefore, the winning region computed with this smaller set remains valid after the safety layer acts.
+*CONSERVATIVE! But guaranteed to be safe*
+
+#### 2. Value margin
+Just only count wins where $V\ \geq \varepsilon$, instead of ${}V > 0{}$.
+- ${}\varepsilon{}$ is a **margin**
+*A cheap heuristic!*
+
+#### 3. Interference-aware assignment
+Instead of tolerating the deviation, ***avoid causing it in the first place.***
+Add a cost for crossing paths when doing the matching.
+- Weighted matching
+*Reduces deviations. But doesn't give any guarantees!*
 
 
 

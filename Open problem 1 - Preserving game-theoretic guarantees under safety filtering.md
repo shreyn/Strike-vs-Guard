@@ -47,10 +47,12 @@ Ex:
 ### Exact problem formulation: Deviation as a disturbance
 *Plan with a smaller control set, and the win survives the safety layer*
 Winning region: ${}\{ V > 0 \}{}$.
+Let ${}d \leq \delta{}$.
 Now compute V with a smaller control set: 
 $$
 U_{G} \ominus B(\delta) = \{ u : u + B(\delta) \subseteq U_{G} \}
 $$
+- *assumes worst case: d shrinks the set by exactly ${}\delta{}$*
 - in T0: ball of radius ${}v_{G}-\delta{}$ (slower Guard)
 The resulting winning region is (V computed with smaller set): 
 $$

@@ -1,4 +1,4 @@
-
+"incorporating safety layer deviation as a disturbance in the HJI so that the assignment layer’s guarantees survive safety-layer intervention (Section 5.5)"
 ## Setup
 *One-on-one T0 reach-avoid game.*
 - State: ${}x = (p_{S}, p_{G}){}$
@@ -63,6 +63,4 @@ $$
 => *Start anywhere in the winning region computed with the "weaker" Guard. Then there exists a Guard strategy that wins, no matter how the Striker plays, no matter what nudges the safety layer applies, up to at most ${}\delta{}$*.
 
 Also need to therefore prove: the real filter actually stays within ${}\delta{}$
-
-
 

@@ -47,7 +47,7 @@ The lab's code is cloned unmodified into `external/` (not committed):
 ## Project layout
 
 ```
-external/AirStack/   lab repo, branch yikuan/SVG_ground_control (not committed)
+external/AirStack/   lab repo, branch yikuan/SVG_ground_control
 src/                 the code
   graph.py             drones -> arrows between neighbours, neighbour mask
   data.py              random scenes, safe/unsafe labels (used to train h)
@@ -67,7 +67,7 @@ NOTES.md             technical notes: findings, what was tried, gotchas
 
 ## Demos
 
-### Demo 1: head-on drones with the lab's CBF filter
+### Demo 1: head-on drones with the CBF filter
 Two drones swap places. Without the filter they fly through each other; with it they slide around; a perfectly
 symmetric swap deadlocks.
 

@@ -7,6 +7,7 @@
 $$
 U_{S} = \{ ||u|| \leq v_{s} \}, \quad U_{G} = \{ ||u|| \leq v_{G} \}, \quad \rho= \frac{v_{G}}{v_{S}} < 1
 $$
+
 Guard wins: on time window ${}[0, T]{}$ if Striker is stopped before target, or never reaches it by time ${}T{}$.
 - Stopped:
 	- Guard rams: ${}||p_{S}- p_{G}|| \leq d_{c}{}$
@@ -54,10 +55,12 @@ U_{G} \ominus B(\delta) = \{ u : u + B(\delta) \subseteq U_{G} \}
 $$
 - *assumes worst case: d shrinks the set by exactly ${}\delta{}$*
 - in T0: ball of radius ${}v_{G}-\delta{}$ (slower Guard)
+
 The resulting winning region is (${}V_{\delta}{}$ computed with smaller set): 
 $$
 W_{\delta} = \{ V_{\delta} > 0 \}
 $$
+
 ***Statement to be proved:***
 $$
 \forall x_{0} \in W_{\delta}: \exists \pi_{G}  \ \ \forall u_{S} \in U_{S} \ \  \forall d \text{ with} \ ||d(t)|| \leq \delta : \ \ \text{the Guard wins on [0,T]}

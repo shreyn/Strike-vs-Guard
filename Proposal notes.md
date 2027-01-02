@@ -672,8 +672,12 @@ $$\inf_{\|d_k\|\le\bar d}\nabla_{x_k}h\,\big(f(x_k)+g(x_k)d_k\big)=\nabla_{x_k}h
 		- ***Worst Case = what the enemy does by default minus (its max command size * how strongly its command can move my h)***
 
 Skipping 5 steps (training details)
+Skipping 5.4
 
-Skipping to section 6:
+
+### Cross-Layer Consistency: Treating Safety-Layer Deviation as a Disturbance
+
+
 
 
 

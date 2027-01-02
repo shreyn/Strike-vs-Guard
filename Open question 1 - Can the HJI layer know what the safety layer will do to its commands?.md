@@ -44,7 +44,7 @@ Ex:
 
 ***The pair game only sees x, but correction d depends on z (where teammate is) (WHY: d depends on u_safe, which depends on z). So two situations with the same x, but with different teammate positions give different d. => game can't predict d! So we treat it as an unknown disturbance.***
 
-### Exact problem formulation
+### Exact problem formulation: Deviation as a disturbance
 *Plan with a smaller control set, and the win survives the safety layer*
 Recall winning region: ${}\{ V > 0 \}{}$.
 Now compute V with a smaller control set: 
@@ -60,7 +60,7 @@ $$
 $$
 \forall x_{0} \in W_{\delta}: \exists \pi_{G}  \ \ \forall u_{S} \in U_{S} \ \  \forall d \text{ with} \ ||d(t)|| \leq \delta : \ \ \text{the Guard wins on [0,T]}
 $$
-=> *Start anywhere in the winning region computed with the weaker Guard. Then there exists a Guard strategy that wins, no matter how the Striker plays, no matter what nudges the safety layer applies, up to at most ${}\delta{}$*.
+=> *Start anywhere in the winning region computed with the "weaker" Guard. Then there exists a Guard strategy that wins, no matter how the Striker plays, no matter what nudges the safety layer applies, up to at most ${}\delta{}$*.
 
 Also need to therefore prove: the real filter actually stays within ${}\delta{}$
 

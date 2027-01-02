@@ -595,7 +595,26 @@ Assumptions: both teams T0, ${}v_{S} > v_{G}{}$, no obstacles, no time limit.
 	- Striker always gets further than Guard does when it repositions
 5. When Striker is faster, outcome is determined by current geometry
 
-Skipping rest of 4.5, 4.6.
+### Pairwise Outcomes and Matching
+*A full team-vs-team game is too big to solve directly. Instead, cut it into one-on-one games, which can be solved with HJI.*
+
+1. Pairwise outcome ${}w_{ij}{}$
+	- For every Guard ${}i{}$, Striker ${}j{}$, ask: 
+$$
+w_{ij}(s)=\begin{cases}1&\text{Guard }i\text{ has a one-on-one strategy that stops Striker }j\text{, however }j\text{ acts}\\0&\text{otherwise.}\end{cases}
+$$
+	- => ${}w_{ij}{}$ = 1 when this pair's state lies in the Guard's dominance region (${}V>0{}$).
+2. Draw a graph and count
+	- Guards on left, Striker on right, line connecting wherever ${}w_{ij}=1{}$.
+	- Matching: set of lines that share no endpoint (Each Guard is used once, each Striker is used once)
+	- ${}\mu(s){}$: size of the largest matching
+		- *Basically we want the largest number of Strikers covered by free Guards*
+	- **Proposition (Matching Guarantee):** If every matched Guard plays its one-on-one winning strategy and ***the Guards do not interfere with each other***, then the Guards stop at least ${}\mu(s){}$ Strikers, however the Strikers play
+$$
+\mu(s) \geq K_{G} \implies \text{Guards win}
+$$
+
+Skipping rest of 4.6.
 
 
 ## Safety Layer for the Adversarial Setting
@@ -672,6 +691,9 @@ $$\inf_{\|d_k\|\le\bar d}\nabla_{x_k}h\,\big(f(x_k)+g(x_k)d_k\big)=\nabla_{x_k}h
 		- ***Worst Case = what the enemy does by default minus (its max command size * how strongly its command can move my h)***
 
 Skipping 5 steps (training details)
+
+
+
 Skipping 5.4
 
 

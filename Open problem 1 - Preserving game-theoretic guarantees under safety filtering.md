@@ -21,11 +21,11 @@ $$
 
 **Safety filter**:
 $$
-u_{safe} = \kappa(x, z, u_{game}) = \text{argmin}_{u \in U_{safe}(x, z)} ||u - u_{game}||^2
+u_{safe} = \text{argmin}_{u \in U_{safe}(x, z)} ||u - u_{game}||^2
 $$
-- ${}z{}$: everything else the filter sees
+- ${}z{}$: everything else the filter sees (teammates)
 - *send the safe command closest to the one you want*
-	- ${}U_{safe} \subseteq U_{G}{}$: set of commands that pass every safety rule
+	- ${}U_{safe} \subseteq U_{G}{}$: set of commands that pass safety rule
 
 ### Deviation
 Filter's correction: 
@@ -36,7 +36,7 @@ $$
 
 Ex:
 - Guard at origin, teammate to left, so unit vector from teammate to me is ${}e = [1,0]{}$
-- Rule is ${}e \cdot u \geq 0{}$ => ${}u_{x} \geq 0{}$ (don't move towards teammate, makes sense)
+- Rule is ${}e \cdot u \geq 0{}$ => ${}u_{x} \geq 0{}$ (don't move towards teammate)
 - Suppose now, the game layer wants ${}u_{game} = [-0.5, 0.2]{}$
 	- This breaks the rule (${}u_{x} = -0.5 < 0{}$)
 	- Therefore, filter projects onto halfplane => ${}u_{safe} = [0, 0.2]{}$
@@ -46,7 +46,7 @@ Ex:
 
 ### Exact problem formulation: Deviation as a disturbance
 *Plan with a smaller control set, and the win survives the safety layer*
-Recall winning region: ${}\{ V > 0 \}{}$.
+Winning region: ${}\{ V > 0 \}{}$.
 Now compute V with a smaller control set: 
 $$
 U_{G} \ominus B(\delta) = \{ u : u + B(\delta) \subseteq U_{G} \}
@@ -64,23 +64,12 @@ $$
 
 Also need to therefore prove: the real filter actually stays within ${}\delta{}$
 
-### Idea: Merge deviation and Striker into one opponent
-Since we can't predict ${}d{}$ (depends on where teammates are), it seems like a new kind of game
-
-Notice the deviation is "against" the Guard.
-Therefore, can regroup:
-- Team Guard: picks ${}u_{game} \in U_G{}$
-- Team Opponent: picks ${}u_{S}, d{}$
-Now we have an ordinary two-player game! => can use HJI stuff
-
-
-
 
 ### Roadmap from here
 1. Check literature
 	- Read Fisac et al. (reach-avoid HJI theory), Chipade et al. (assignment + CBF filter), Choi et al. (robust control barrier value functions)
 	- Figure out what is already proven
-2. Build the actual winning Guard strategy
-3. Figure out how to get ${}\delta$ (real filter needs to stay within it)
-4. Test numerically
-5. 
+2. Prove statement above: show ${}W_{\delta}{}$ is the correct winning region when Guard's command has deviation at most ${}\delta{}$
+3. Build the actual winning Guard strategy
+4. Figure out how to get ${}\delta$ (real filter needs to stay within it)
+5. Test numerically
